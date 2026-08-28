@@ -26,8 +26,10 @@ interface ProgressState {
   wrongQuestions: number[]
   bookmarks: number[]
   answeredCount: number
+  practicePos: Record<string, number>
 
   setTheme: (t: Theme) => void
+  setPracticePos: (scope: string, index: number) => void
   toggleSign: (id: string) => void
   markLesson: (id: string) => void
   addExam: (r: ExamResult) => void
@@ -45,6 +47,7 @@ const empty = {
   wrongQuestions: [] as number[],
   bookmarks: [] as number[],
   answeredCount: 0,
+  practicePos: {} as Record<string, number>,
 }
 
 export const useProgress = create<ProgressState>()(
@@ -57,6 +60,9 @@ export const useProgress = create<ProgressState>()(
         applyTheme(t)
         set({ theme: t })
       },
+
+      setPracticePos: (scope, index) =>
+        set((s) => ({ practicePos: { ...s.practicePos, [scope]: index } })),
 
       toggleSign: (id) =>
         set((s) => ({
@@ -113,6 +119,7 @@ export const useProgress = create<ProgressState>()(
         wrongQuestions: s.wrongQuestions,
         bookmarks: s.bookmarks,
         answeredCount: s.answeredCount,
+        practicePos: s.practicePos,
       }),
     },
   ),

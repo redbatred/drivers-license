@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Timer, Shuffle, RotateCcw, ArrowRight } from 'lucide-react'
+import { Timer, Shuffle, RotateCcw, ArrowRight, BookOpen } from 'lucide-react'
 import { TopicIcon } from '../components/TopicIcon'
 import { Reveal, stagger, item } from '../components/Reveal'
 import { TOPICS } from '../data/topics'
@@ -40,6 +40,13 @@ export function Tests() {
       </Reveal>
 
       <div className="quick-row">
+        <Link to="/teste/praktiko" className="quick-card">
+          <BookOpen size={20} strokeWidth={1.7} />
+          <div>
+            <h3>Praktiko të gjitha</h3>
+            <p>Kalo të gjitha pyetjet me radhë. Ruan vendin ku e le.</p>
+          </div>
+        </Link>
         <Link to="/teste/kuiz" className="quick-card">
           <Shuffle size={20} strokeWidth={1.7} />
           <div>

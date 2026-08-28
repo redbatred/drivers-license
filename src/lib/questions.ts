@@ -1,13 +1,17 @@
 import raw from '../data/questions.json'
 
 export interface RawQuestion {
-  nr: number
+  nr: number | null
   text: string
   figure: number | null
   answer: boolean
 }
 
-export interface Question extends RawQuestion {
+export interface Question {
+  nr: number
+  text: string
+  figure: number | null
+  answer: boolean
   topic: string
 }
 
@@ -74,7 +78,21 @@ function looksTruncated(text: string): boolean {
   return false
 }
 
+// Some rows lost their `nr` during extraction and had their number columns
+// leak into the statement text (e.g. "1 28 Sinjali ne figure ..."). Strip the
+// stray leading numbers and give those rows a stable synthetic id so the clean
+// statement shows and bookmarks/stats still work.
+function cleanArtifact(t: string): string {
+  return t.replace(/^\s*\d+(?:\s+\d+){0,3}\s+/, '').trim()
+}
+
 export const QUESTIONS: Question[] = bank.questions
+  .map((q, idx) => ({
+    nr: q.nr ?? 900000 + idx,
+    text: q.nr == null ? cleanArtifact(q.text ?? '') : q.text ?? '',
+    figure: q.figure,
+    answer: q.answer,
+  }))
   .filter((q) => q.text && q.text.trim().length > 3 && !looksTruncated(q.text))
   .map((q) => ({ ...q, topic: classify(q) }))
 

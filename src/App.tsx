@@ -7,6 +7,7 @@ import { Signs } from './pages/Signs'
 import { Tricks } from './pages/Tricks'
 import { Tests } from './pages/Tests'
 import { Quiz } from './pages/Quiz'
+import { Practice } from './pages/Practice'
 import { Exam } from './pages/Exam'
 import { Progress } from './pages/Progress'
 
@@ -23,6 +24,8 @@ export default function App() {
         <Route path="/teste/kuiz" element={<Quiz />} />
         <Route path="/teste/kuiz/:topic" element={<Quiz />} />
         <Route path="/teste/gabimet" element={<Quiz />} />
+        <Route path="/teste/praktiko" element={<Practice />} />
+        <Route path="/teste/praktiko/:topic" element={<Practice />} />
         <Route path="/provim" element={<Exam />} />
         <Route path="/progresi" element={<Progress />} />
         <Route path="*" element={<Navigate to="/" replace />} />
