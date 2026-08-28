@@ -61,8 +61,21 @@ function classify(q: RawQuestion): string {
   return 'qarkullimi'
 }
 
+// A few statements survived PDF extraction truncated (start mid-word, or trail
+// off on a dangling connector). Drop those so no broken question is ever shown.
+function looksTruncated(text: string): boolean {
+  const s = (text ?? '').trim()
+  if (s.length < 15) return true
+  const first = s[0]
+  const startsOk = /[0-9"([]/.test(first) || (first.toUpperCase() === first && first.toLowerCase() !== first)
+  if (!startsOk) return true // real statements start with a capital, digit, or quote
+  if (/…\s*$/.test(s)) return true // ellipsis = cut off
+  if (/\s(nga e|dhe nga e|të|te|me|për|per|nga|ose|dhe)\s*$/i.test(s)) return true // dangling word
+  return false
+}
+
 export const QUESTIONS: Question[] = bank.questions
-  .filter((q) => q.text && q.text.trim().length > 3)
+  .filter((q) => q.text && q.text.trim().length > 3 && !looksTruncated(q.text))
   .map((q) => ({ ...q, topic: classify(q) }))
 
 export const TOTAL_QUESTIONS = QUESTIONS.length
