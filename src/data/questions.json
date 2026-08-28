@@ -1696,7 +1696,7 @@
   },
   {
    "nr": 283,
-   "text": "Sinjali në figurë paralajmëron drejtimin e erës, për ngritjen dhe uljen e avionëve. Ndryshe…",
+   "text": "Sinjali në figurë paralajmëron drejtimin e erës, për ngritjen dhe uljen e avionëve.",
    "figure": 37,
    "answer": false
   },
@@ -8488,7 +8488,7 @@
   },
   {
    "nr": 1415,
-   "text": "Kur dalim nga garazhi apo vendpushimi i mjetit dhe duam të hyjmë në rrjedhën e trafikut dhe karrexhata është me dy sense, është e detyrueshme të japim përparësi nga e majta dhe nga e",
+   "text": "Kur dalim nga garazhi apo vendpushimi i mjetit dhe duam të hyjmë në rrjedhën e trafikut dhe karrexhata është me dy sense, është e detyrueshme të japim përparësi nga e majta dhe nga e djathta.",
    "figure": null,
    "answer": true
   },
@@ -12340,7 +12340,7 @@
   },
   {
    "nr": 2057,
-   "text": "Mjeti në avari (me defekt) që tërhiqet, në rast se sinjalizimi i ndritshëm i rrezikut nuk funksionon, duhet të ketë prapa panelin për ngarkesat e varura ose sinjalin e lëvizshëm të",
+   "text": "Mjeti në avari (me defekt) që tërhiqet, në rast se sinjalizimi i ndritshëm i rrezikut nuk funksionon, duhet të ketë prapa panelin për ngarkesat e varura ose sinjalin e lëvizshëm të rrezikut.",
    "figure": null,
    "answer": true
   },
