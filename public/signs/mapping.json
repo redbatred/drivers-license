@@ -83,6 +83,10 @@
   "file": "signs/movable-bridge.svg",
   "confidence": "high"
  },
+ "23": {
+  "file": "signs/dangerous-verge.svg",
+  "confidence": "high"
+ },
  "24": {
   "file": "signs/slippery-road.svg",
   "confidence": "high"
@@ -138,6 +142,10 @@
  "37": {
   "file": "signs/crosswind.svg",
   "confidence": "high"
+ },
+ "38": {
+  "file": "signs/fire-hazard.svg",
+  "confidence": "medium"
  },
  "39": {
   "file": "signs/other-dangers.svg",
@@ -369,6 +377,22 @@
  },
  "107": {
   "file": "signs/snow-chains-required.svg",
+  "confidence": "high"
+ },
+ "148": {
+  "file": "signs/no-parking-temporary.svg",
+  "confidence": "medium"
+ },
+ "183": {
+  "file": "signs/end-built-up-area.svg",
+  "confidence": "high"
+ },
+ "187": {
+  "file": "signs/limited-traffic-zone.svg",
+  "confidence": "high"
+ },
+ "207": {
+  "file": "signs/begin-built-up-area.svg",
   "confidence": "high"
  },
  "210": {

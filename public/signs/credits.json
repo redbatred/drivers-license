@@ -299,5 +299,47 @@
   "author": "Gigillo83",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_sign_-_fermata_autobus.svg"
+ },
+ {
+  "file": "signs/dangerous-verge.svg",
+  "nr": 23,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_banchina_pericolosa.svg"
+ },
+ {
+  "file": "signs/fire-hazard.svg",
+  "nr": 38,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pericolo_di_incendio.svg"
+ },
+ {
+  "file": "signs/no-parking-temporary.svg",
+  "nr": 148,
+  "author": "Original: Ministero delle Infrastrutture e dei Trasporti Vectorization: Gigillo83",
+  "license": "Public Domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sosta_temporaneo_(modello_II_8-a).svg"
+ },
+ {
+  "file": "signs/end-built-up-area.svg",
+  "nr": 183,
+  "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+  "license": "Public Domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_centro_abitato_(figura_II_274).svg"
+ },
+ {
+  "file": "signs/limited-traffic-zone.svg",
+  "nr": 187,
+  "author": "Gigillo83",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_zona_traffico_limitato_(figura_II_322-a).svg"
+ },
+ {
+  "file": "signs/begin-built-up-area.svg",
+  "nr": 207,
+  "author": "Original: Ministero delle Infrastrutture e dei Trasporti Vectorization: Arbalete",
+  "license": "Public Domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg"
  }
 ]
