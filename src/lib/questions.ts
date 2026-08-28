@@ -98,12 +98,47 @@ export function sample<T>(arr: T[], n: number, seed?: number): T[] {
 }
 
 /**
- * Build a 40-question exam that mirrors the real test: a spread across all
- * themes, weighted toward signs the way the official bank is.
+ * Sample `n` questions but never let the same figure appear more than
+ * `maxPerFigure` times, so a test does not show one photo over and over.
+ * Falls back to filling from the remainder only if the cap leaves a gap.
+ */
+export function sampleDiverse(
+  pool: Question[],
+  n: number,
+  seed = Math.floor(Math.random() * 1e9),
+  maxPerFigure = 2,
+): Question[] {
+  const shuffled = shuffle(pool, seed)
+  const figSeen = new Map<number, number>()
+  const out: Question[] = []
+  const skipped: Question[] = []
+
+  for (const q of shuffled) {
+    if (out.length >= n) break
+    if (q.figure != null) {
+      const c = figSeen.get(q.figure) ?? 0
+      if (c >= maxPerFigure) {
+        skipped.push(q)
+        continue
+      }
+      figSeen.set(q.figure, c + 1)
+    }
+    out.push(q)
+  }
+  // Only if the cap left us short (tiny pools) do we top up from the skipped.
+  for (const q of skipped) {
+    if (out.length >= n) break
+    out.push(q)
+  }
+  return out
+}
+
+/**
+ * Build a 40-question exam that mirrors the real test: a spread across the
+ * whole official bank, with no single figure shown more than twice.
  */
 export function buildExam(seed = Math.floor(Math.random() * 1e9)): Question[] {
-  const pick = sample(QUESTIONS, 40, seed)
-  return pick
+  return sampleDiverse(QUESTIONS, 40, seed)
 }
 
 export function buildFromNrs(nrs: number[]): Question[] {
