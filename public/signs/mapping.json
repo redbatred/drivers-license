@@ -323,6 +323,10 @@
   "file": "signs/no-stopping.svg",
   "confidence": "high"
  },
+ "90": {
+  "file": "signs/no-parking.svg",
+  "confidence": "low"
+ },
  "93": {
   "file": "signs/ahead-only.svg",
   "confidence": "high"
