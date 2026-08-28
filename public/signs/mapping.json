@@ -1,0 +1,210 @@
+{
+ "1": {
+  "file": "signs/damaged-road.svg",
+  "confidence": "high"
+ },
+ "2": {
+  "file": "signs/hump.svg",
+  "confidence": "high"
+ },
+ "3": {
+  "file": "signs/dip.svg",
+  "confidence": "high"
+ },
+ "6": {
+  "file": "signs/double-curve-right.svg",
+  "confidence": "high"
+ },
+ "7": {
+  "file": "signs/double-curve-left.svg",
+  "confidence": "high"
+ },
+ "8": {
+  "file": "signs/level-crossing-barriers.svg",
+  "confidence": "high"
+ },
+ "9": {
+  "file": "signs/level-crossing-no-barriers.svg",
+  "confidence": "high"
+ },
+ "10": {
+  "file": "signs/st-andrews-cross.svg",
+  "confidence": "high"
+ },
+ "13": {
+  "file": "signs/distance-panel-150.svg",
+  "confidence": "medium"
+ },
+ "14": {
+  "file": "signs/tram-crossing.svg",
+  "confidence": "high"
+ },
+ "16": {
+  "file": "signs/bicycle-crossing-warning.svg",
+  "confidence": "high"
+ },
+ "17": {
+  "file": "signs/steep-descent.svg",
+  "confidence": "high"
+ },
+ "18": {
+  "file": "signs/steep-ascent.svg",
+  "confidence": "high"
+ },
+ "28": {
+  "file": "signs/two-way-traffic.svg",
+  "confidence": "high"
+ },
+ "32": {
+  "file": "signs/falling-rocks-left.svg",
+  "confidence": "high"
+ },
+ "33": {
+  "file": "signs/falling-rocks-right.svg",
+  "confidence": "high"
+ },
+ "34": {
+  "file": "signs/traffic-lights-vertical.svg",
+  "confidence": "high"
+ },
+ "35": {
+  "file": "signs/traffic-lights-horizontal.svg",
+  "confidence": "high"
+ },
+ "36": {
+  "file": "signs/low-flying-aircraft.svg",
+  "confidence": "high"
+ },
+ "37": {
+  "file": "signs/crosswind.svg",
+  "confidence": "high"
+ },
+ "39": {
+  "file": "signs/other-dangers.svg",
+  "confidence": "high"
+ },
+ "40": {
+  "file": "signs/give-way.svg",
+  "confidence": "high"
+ },
+ "42": {
+  "file": "signs/give-way-ahead.svg",
+  "confidence": "high"
+ },
+ "45": {
+  "file": "signs/give-way-single-lane.svg",
+  "confidence": "high"
+ },
+ "54": {
+  "file": "signs/no-vehicles.svg",
+  "confidence": "high"
+ },
+ "55": {
+  "file": "signs/no-entry.svg",
+  "confidence": "high"
+ },
+ "57": {
+  "file": "signs/min-distance.svg",
+  "confidence": "high"
+ },
+ "58": {
+  "file": "signs/speed-limit-50.svg",
+  "confidence": "medium"
+ },
+ "60": {
+  "file": "signs/no-overtaking-trucks.svg",
+  "confidence": "high"
+ },
+ "61": {
+  "file": "signs/no-animal-drawn.svg",
+  "confidence": "high"
+ },
+ "62": {
+  "file": "signs/no-pedestrians.svg",
+  "confidence": "high"
+ },
+ "63": {
+  "file": "signs/no-bicycles.svg",
+  "confidence": "high"
+ },
+ "64": {
+  "file": "signs/no-motorcycles.svg",
+  "confidence": "high"
+ },
+ "65": {
+  "file": "signs/no-handcarts.svg",
+  "confidence": "high"
+ },
+ "66": {
+  "file": "signs/no-motor-vehicles.svg",
+  "confidence": "high"
+ },
+ "67": {
+  "file": "signs/no-buses.svg",
+  "confidence": "high"
+ },
+ "68": {
+  "file": "signs/no-trucks.svg",
+  "confidence": "high"
+ },
+ "69": {
+  "file": "signs/no-trucks-over-weight.svg",
+  "confidence": "high"
+ },
+ "70": {
+  "file": "signs/no-trailers.svg",
+  "confidence": "high"
+ },
+ "71": {
+  "file": "signs/no-agricultural.svg",
+  "confidence": "high"
+ },
+ "72": {
+  "file": "signs/no-dangerous-goods.svg",
+  "confidence": "high"
+ },
+ "73": {
+  "file": "signs/no-explosives.svg",
+  "confidence": "high"
+ },
+ "74": {
+  "file": "signs/no-water-pollutants.svg",
+  "confidence": "high"
+ },
+ "75": {
+  "file": "signs/no-vehicles-over-width.svg",
+  "confidence": "high"
+ },
+ "76": {
+  "file": "signs/no-vehicles-over-height.svg",
+  "confidence": "high"
+ },
+ "77": {
+  "file": "signs/no-vehicles-over-length.svg",
+  "confidence": "high"
+ },
+ "78": {
+  "file": "signs/no-vehicles-over-mass.svg",
+  "confidence": "high"
+ },
+ "79": {
+  "file": "signs/no-vehicles-over-axle-weight.svg",
+  "confidence": "high"
+ },
+ "80": {
+  "file": "signs/end-all-restrictions.svg",
+  "confidence": "high"
+ },
+ "81": {
+  "file": "signs/end-speed-limit-50.svg",
+  "confidence": "medium"
+ },
+ "83": {
+  "file": "signs/end-no-overtaking-trucks.svg",
+  "confidence": "high"
+ },
+ "84": {
+  "file": "signs/no-parking.svg",
+  "confidence": "high"
+ }
+}

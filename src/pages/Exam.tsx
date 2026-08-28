@@ -1,0 +1,220 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, Timer, Check, X, RotateCcw, Home } from 'lucide-react'
+import { QuestionView } from '../components/QuestionView'
+import { buildExam, type Question } from '../lib/questions'
+import { useProgress, type ExamResult } from '../lib/store'
+
+const DURATION = 40 * 60 // seconds
+const MAX_WRONG = 4
+
+const fmt = (s: number) => {
+  const m = Math.floor(Math.max(0, s) / 60)
+  const sec = Math.max(0, s) % 60
+  return `${m}:${String(sec).padStart(2, '0')}`
+}
+
+export function Exam() {
+  const addExam = useProgress((s) => s.addExam)
+  const recordAnswer = useProgress((s) => s.recordAnswer)
+
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9))
+  const questions = useMemo<Question[]>(() => buildExam(seed), [seed])
+
+  const [answers, setAnswers] = useState<Record<number, boolean>>({})
+  const [i, setI] = useState(0)
+  const [endTime, setEndTime] = useState(() => Date.now() + DURATION * 1000)
+  const [remaining, setRemaining] = useState(DURATION)
+  const [submitted, setSubmitted] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+  const recorded = useRef(false)
+
+  // Countdown
+  useEffect(() => {
+    if (submitted) return
+    const id = setInterval(() => {
+      const left = Math.round((endTime - Date.now()) / 1000)
+      setRemaining(left)
+      if (left <= 0) setSubmitted(true)
+    }, 500)
+    return () => clearInterval(id)
+  }, [endTime, submitted])
+
+  const correctCount = questions.filter((q) => answers[q.nr] === q.answer).length
+
+  // Persist once on submit
+  useEffect(() => {
+    if (!submitted || recorded.current) return
+    recorded.current = true
+    const result: ExamResult = {
+      id: String(seed),
+      date: Date.now(),
+      correct: correctCount,
+      wrong: questions.length - correctCount,
+      total: questions.length,
+      passed: questions.length - correctCount <= MAX_WRONG,
+      durationSec: Math.min(DURATION, Math.max(0, DURATION - remaining)),
+    }
+    addExam(result)
+    questions.forEach((q) => {
+      if (answers[q.nr] !== undefined) recordAnswer(q.nr, answers[q.nr] === q.answer, q.topic)
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted])
+
+  const retake = () => {
+    recorded.current = false
+    setSeed(Math.floor(Math.random() * 1e9))
+    setAnswers({})
+    setI(0)
+    setEndTime(Date.now() + DURATION * 1000)
+    setRemaining(DURATION)
+    setShowAll(false)
+    setSubmitted(false)
+  }
+
+  const q = questions[i]
+  const answeredCount = Object.keys(answers).length
+
+  // ---------------------------------------------------------------- results
+  if (submitted) {
+    const finalWrong = questions.length - correctCount
+    const finalPass = finalWrong <= MAX_WRONG
+    const review = showAll ? questions : questions.filter((x) => answers[x.nr] !== x.answer)
+    return (
+      <div className="wrap">
+        <motion.div
+          className={'exam-result ' + (finalPass ? 'pass' : 'fail')}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <span className="er-badge">{finalPass ? <Check size={26} /> : <X size={26} />}</span>
+          <h1>{finalPass ? 'Kaluar' : 'Nuk kaluar'}</h1>
+          <p className="er-sub">
+            {finalPass
+              ? 'Të lumtë. Ke qenë brenda kufirit prej 4 gabimesh.'
+              : 'Mos u shqetëso, përsërite. Kalon me deri në 4 gabime.'}
+          </p>
+          <div className="er-stats">
+            <div>
+              <b className="nums good">{correctCount}</b>
+              <span>saktë</span>
+            </div>
+            <div>
+              <b className="nums bad">{finalWrong}</b>
+              <span>gabim</span>
+            </div>
+            <div>
+              <b className="nums">{fmt(DURATION - remaining)}</b>
+              <span>kohë</span>
+            </div>
+          </div>
+          <div className="er-actions">
+            <button className="btn btn-primary" onClick={retake}>
+              <RotateCcw size={17} /> Provo përsëri
+            </button>
+            <Link to="/progresi" className="btn btn-ghost">
+              Shiko progresin
+            </Link>
+          </div>
+        </motion.div>
+
+        <div className="review-head">
+          <h2>Shqyrto përgjigjet</h2>
+          <button className="chip" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? 'Vetëm gabimet' : 'Të gjitha'}
+          </button>
+        </div>
+        {review.length === 0 ? (
+          <p className="empty">Nuk ke asnjë gabim. Shkëlqyeshëm.</p>
+        ) : (
+          <div className="review-list">
+            {review.map((rq) => (
+              <div key={rq.nr} className="review-item card">
+                <QuestionView q={rq} chosen={answers[rq.nr] ?? null} reveal onChoose={() => {}} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // ---------------------------------------------------------------- running
+  const low = remaining <= 60
+  return (
+    <div className="wrap">
+      <div className="exam-bar">
+        <Link to="/teste" className="back-link">
+          <ArrowLeft size={16} /> Dil
+        </Link>
+        <div className={'exam-timer nums' + (low ? ' low' : '')}>
+          <Timer size={17} strokeWidth={1.9} /> {fmt(remaining)}
+        </div>
+        <span className="exam-answered nums">
+          {answeredCount}/{questions.length}
+        </span>
+      </div>
+
+      <div className="qp-bar exam-topbar-bar">
+        <span style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
+      </div>
+
+      <motion.div
+        key={q.nr}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24 }}
+      >
+        <QuestionView
+          q={q}
+          chosen={answers[q.nr] ?? null}
+          reveal={false}
+          onChoose={(v) => setAnswers((a) => ({ ...a, [q.nr]: v }))}
+        />
+      </motion.div>
+
+      <div className="exam-controls">
+        <button className="btn btn-ghost" disabled={i === 0} onClick={() => setI(i - 1)}>
+          <ArrowLeft size={16} /> Mbrapa
+        </button>
+        {i < questions.length - 1 ? (
+          <button className="btn btn-primary" onClick={() => setI(i + 1)}>
+            Tjetra <ArrowRight size={16} />
+          </button>
+        ) : (
+          <button className="btn btn-accent" onClick={() => setSubmitted(true)}>
+            Dorëzo provimin
+          </button>
+        )}
+      </div>
+
+      <div className="qnav">
+        {questions.map((qq, idx) => (
+          <button
+            key={qq.nr}
+            className={
+              'qnav-dot' +
+              (idx === i ? ' current' : '') +
+              (answers[qq.nr] !== undefined ? ' done' : '')
+            }
+            onClick={() => setI(idx)}
+            aria-label={`Pyetja ${idx + 1}`}
+          >
+            {idx + 1}
+          </button>
+        ))}
+      </div>
+
+      <div className="exam-submit-row">
+        <button className="btn btn-accent" onClick={() => setSubmitted(true)}>
+          Dorëzo provimin ({answeredCount}/{questions.length})
+        </button>
+        <Link to="/" className="exam-quit">
+          <Home size={15} /> Kryefaqja
+        </Link>
+      </div>
+    </div>
+  )
+}

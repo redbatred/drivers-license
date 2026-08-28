@@ -1,0 +1,103 @@
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import {
+  House,
+  GraduationCap,
+  Signpost,
+  Lightbulb,
+  ClipboardList,
+  LineChart,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { ThemeToggle } from './ThemeToggle'
+
+interface NavItem {
+  to: string
+  label: string
+  icon: LucideIcon
+  end?: boolean
+}
+
+const NAV: NavItem[] = [
+  { to: '/', label: 'Kryefaqja', icon: House, end: true },
+  { to: '/meso', label: 'Mëso', icon: GraduationCap },
+  { to: '/sinjalet', label: 'Sinjalet', icon: Signpost },
+  { to: '/truket', label: 'Truket', icon: Lightbulb },
+  { to: '/teste', label: 'Teste', icon: ClipboardList },
+  { to: '/progresi', label: 'Progresi', icon: LineChart },
+]
+
+function Brand() {
+  return (
+    <NavLink to="/" className="brand" aria-label="Teoria, ballina">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
+        <path
+          d="M16 3.5 L27.5 27 H4.5 Z"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <circle cx="16" cy="20.5" r="2.2" fill="var(--accent)" />
+        <rect x="15" y="10.5" width="2" height="6" rx="1" fill="var(--accent)" />
+      </svg>
+      <span className="brand-word">
+        Teoria<span className="brand-sub">Kategoria B</span>
+      </span>
+    </NavLink>
+  )
+}
+
+export function Layout() {
+  const { pathname } = useLocation()
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="wrap topbar-inner">
+          <Brand />
+          <nav className="desk-nav" aria-label="Menuja kryesore">
+            {NAV.map((n) => (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                end={n.end}
+                className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}
+              >
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <motion.main
+        key={pathname}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        className="page"
+      >
+        <Outlet />
+      </motion.main>
+
+      <nav className="tabbar" aria-label="Menuja kryesore">
+        {NAV.map((n) => {
+          const Icon = n.icon
+          return (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              end={n.end}
+              className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}
+            >
+              <Icon size={21} strokeWidth={1.75} />
+              <span>{n.label}</span>
+            </NavLink>
+          )
+        })}
+      </nav>
+    </div>
+  )
+}

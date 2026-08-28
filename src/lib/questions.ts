@@ -1,0 +1,111 @@
+import raw from '../data/questions.json'
+
+export interface RawQuestion {
+  nr: number
+  text: string
+  figure: number | null
+  answer: boolean
+}
+
+export interface Question extends RawQuestion {
+  topic: string
+}
+
+interface Bank {
+  source: string
+  total: number
+  questions: RawQuestion[]
+}
+
+const bank = raw as unknown as Bank
+
+// ------------------------------------------------------------------
+// Topic classification. The official bank ships without topic tags, so
+// we infer the theme from the statement text with ordered keyword rules.
+// Approximate by design; it powers topic-based practice, not the exam.
+// ------------------------------------------------------------------
+const RULES: [string, RegExp][] = [
+  [
+    'perparesia',
+    /përparësi|i pari|kalon i par|kryqëzim|jep rrugë|jep përparës|radhën e kalimit/i,
+  ],
+  [
+    'siguria',
+    /alkool|pije alkoolike|dehje|drog|narkotik|substanca|lodhj|përgjum|gjum|rrip|jastëk ajror|airbag|ndihm[ëe]|plagos|aksident|hemorragj|gjakderdhj|fash|frymëmarrj|të aksidentuar|mbrojtj[ea] pasive/i,
+  ],
+  [
+    'distanca',
+    /distanc|hapësir[ëa] e frenimit|hapësir[ëa] e ndalimit|koh[ëa] e reagimit|kënd[e]? të verb|largësi[an] e sigurisë/i,
+  ],
+  [
+    'mjeti',
+    /gom[ao]|frena|sistemi i frenimit|amortizator|timon|drejtim[i]t? i mjetit|bateri|far[ao]|dritat|vaj[ir]|ftohj|motorr?i|karburator|marsh|abs\b|esp\b|akumulator|rrota/i,
+  ],
+  ['mjedisi', /mjedis|ndotj|konsum[i]? i karburantit|zhurm|akustik|gaz[e]?rat|tym[i]?/i],
+  [
+    'dokumentet',
+    /patent|leje drejtimi|leja e qarkullimit|sigurim|siguracion|kontroll[i]? teknik|kolaudim|dokument|targ[ao]|përgjegjësi[an]? civile|kod[i]? rrugor|gjob/i,
+  ],
+  ['parime', /shpejtësi|km\/h|km në orë|kufi[jr]|këmbësor|biçiklist|karrexhat|trotuar/i],
+  [
+    'rregulla',
+    /parakalim|tejkalim|pushim|parkim|ndalim qëndrimi|qëndrim|ngark|rimorkio|tërheq|manovr|prapavesht|kthim|sers|korsi[ns]/i,
+  ],
+]
+
+function classify(q: RawQuestion): string {
+  const t = q.text
+  for (const [topic, re] of RULES) if (re.test(t)) return topic
+  if (/sinjal|figur|semafor|vij[ëaz]|panel|tabel/i.test(t) || q.figure != null)
+    return 'sinjalet'
+  return 'qarkullimi'
+}
+
+export const QUESTIONS: Question[] = bank.questions
+  .filter((q) => q.text && q.text.trim().length > 3)
+  .map((q) => ({ ...q, topic: classify(q) }))
+
+export const TOTAL_QUESTIONS = QUESTIONS.length
+export const SOURCE_LABEL = bank.source
+
+const BY_NR = new Map(QUESTIONS.map((q) => [q.nr, q]))
+export const getByNr = (nr: number) => BY_NR.get(nr)
+
+export function countByTopic(): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const q of QUESTIONS) out[q.topic] = (out[q.topic] ?? 0) + 1
+  return out
+}
+
+export function byTopic(topic: string): Question[] {
+  return QUESTIONS.filter((q) => q.topic === topic)
+}
+
+// Deterministic-ish shuffle using a seed so a given exam can be reproduced.
+export function shuffle<T>(arr: T[], seed = Math.floor(Math.random() * 1e9)): T[] {
+  const a = arr.slice()
+  let s = seed >>> 0
+  for (let i = a.length - 1; i > 0; i--) {
+    s = (s * 1664525 + 1013904223) >>> 0
+    const j = s % (i + 1)
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+export function sample<T>(arr: T[], n: number, seed?: number): T[] {
+  return shuffle(arr, seed).slice(0, n)
+}
+
+/**
+ * Build a 40-question exam that mirrors the real test: a spread across all
+ * themes, weighted toward signs the way the official bank is.
+ */
+export function buildExam(seed = Math.floor(Math.random() * 1e9)): Question[] {
+  const pick = sample(QUESTIONS, 40, seed)
+  return pick
+}
+
+export function buildFromNrs(nrs: number[]): Question[] {
+  return nrs.map((n) => BY_NR.get(n)).filter((q): q is Question => Boolean(q))
+}

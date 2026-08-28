@@ -1,0 +1,123 @@
+import { useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Search, Layers, Check } from 'lucide-react'
+import { Reveal } from '../components/Reveal'
+import { SignImage } from '../components/SignImage'
+import { Flashcards } from '../components/Flashcards'
+import { SIGNS, SIGN_CATEGORIES, type SignCat } from '../data/signs'
+import { useProgress } from '../lib/store'
+
+type Filter = 'all' | SignCat
+
+export function Signs() {
+  const [filter, setFilter] = useState<Filter>('all')
+  const [query, setQuery] = useState('')
+  const [cards, setCards] = useState(false)
+  const learned = useProgress((s) => s.learnedSigns)
+  const toggleSign = useProgress((s) => s.toggleSign)
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return SIGNS.filter((s) => {
+      if (filter !== 'all' && s.cat !== filter) return false
+      if (q && !(`${s.name} ${s.meaning}`.toLowerCase().includes(q) || String(s.nr) === q))
+        return false
+      return true
+    })
+  }, [filter, query])
+
+  if (cards)
+    return (
+      <div className="wrap">
+        <Flashcards signs={filtered} onExit={() => setCards(false)} />
+      </div>
+    )
+
+  const activeCat = SIGN_CATEGORIES.find((c) => c.id === filter)
+
+  return (
+    <div className="wrap">
+      <Reveal>
+        <header className="page-head">
+          <p className="eyebrow">Sinjalet</p>
+          <h1>Njihi sinjalet rrugore</h1>
+          <p className="lede">
+            Filtroji sipas llojit ose kërkoji me emër. Kur je gati, mësoji me karta dhe shëno
+            ato që i di.
+          </p>
+        </header>
+      </Reveal>
+
+      <div className="signs-toolbar">
+        <div className="search">
+          <Search size={17} strokeWidth={1.8} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Kërko sinjal…"
+            aria-label="Kërko sinjal"
+          />
+        </div>
+        <button className="btn btn-accent cards-btn" onClick={() => setCards(true)}>
+          <Layers size={17} /> Mëso me karta
+        </button>
+      </div>
+
+      <div className="chips" role="tablist" aria-label="Lloji i sinjalit">
+        <button
+          className={'chip' + (filter === 'all' ? ' on' : '')}
+          onClick={() => setFilter('all')}
+        >
+          Të gjitha
+        </button>
+        {SIGN_CATEGORIES.map((c) => (
+          <button
+            key={c.id}
+            className={'chip' + (filter === c.id ? ' on' : '')}
+            onClick={() => setFilter(c.id)}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      {activeCat && (
+        <p className="cat-note">
+          <b>{activeCat.shape}.</b> {activeCat.note}
+        </p>
+      )}
+
+      <motion.div layout className="signs-grid">
+        {filtered.map((s) => {
+          const isLearned = learned.includes(s.id)
+          return (
+            <motion.button
+              key={s.id}
+              layout
+              type="button"
+              onClick={() => toggleSign(s.id)}
+              className={'sign-card' + (isLearned ? ' learned' : '')}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              <div className="sign-thumb">
+                <SignImage sign={s} />
+                {isLearned && (
+                  <span className="sign-tick">
+                    <Check size={13} strokeWidth={3} />
+                  </span>
+                )}
+              </div>
+              <div className="sign-meta">
+                <h3>{s.name}</h3>
+                <p>{s.meaning}</p>
+              </div>
+            </motion.button>
+          )
+        })}
+      </motion.div>
+
+      {filtered.length === 0 && <p className="empty">Asnjë sinjal nuk përputhet me kërkimin.</p>}
+    </div>
+  )
+}
