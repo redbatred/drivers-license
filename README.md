@@ -32,6 +32,9 @@ Banka e pyetjeve (`src/data/questions.json`) është nxjerrë nga pyetësori zyr
 (përditësuar Janar 2026). Disa fakte të pasigurta janë shënuar në aplikacion me shënime
 verifikimi.
 
+Imazhet e sinjaleve në `public/signs/` vijnë nga Wikimedia Commons (Public Domain dhe
+CC BY-SA); atribuimi për skedarët CC BY-SA ndodhet te `public/signs/credits.json`.
+
 > **Kujdes për publikim:** figurat në `public/figures/` dhe teksti i pyetjeve i përkasin
 > DPSHTRR. Për përdorim personal e studimi janë në rregull. Para një publikimi publik,
 > zëvendëso figurat me versionet e lira (public domain) dhe riformulo tekstet zyrtare.

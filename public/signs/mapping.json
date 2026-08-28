@@ -11,6 +11,14 @@
   "file": "signs/dip.svg",
   "confidence": "high"
  },
+ "4": {
+  "file": "signs/bend-right.svg",
+  "confidence": "high"
+ },
+ "5": {
+  "file": "signs/bend-left.svg",
+  "confidence": "high"
+ },
  "6": {
   "file": "signs/double-curve-right.svg",
   "confidence": "high"
@@ -31,12 +39,20 @@
   "file": "signs/st-andrews-cross.svg",
   "confidence": "high"
  },
+ "11": {
+  "file": "signs/double-level-crossing.svg",
+  "confidence": "high"
+ },
  "13": {
   "file": "signs/distance-panel-150.svg",
   "confidence": "medium"
  },
  "14": {
   "file": "signs/tram-crossing.svg",
+  "confidence": "high"
+ },
+ "15": {
+  "file": "signs/pedestrian-crossing-warning.svg",
   "confidence": "high"
  },
  "16": {
@@ -51,8 +67,52 @@
   "file": "signs/steep-ascent.svg",
   "confidence": "high"
  },
+ "19": {
+  "file": "signs/road-narrows-both.svg",
+  "confidence": "high"
+ },
+ "20": {
+  "file": "signs/road-narrows-left.svg",
+  "confidence": "high"
+ },
+ "21": {
+  "file": "signs/road-narrows-right.svg",
+  "confidence": "high"
+ },
+ "22": {
+  "file": "signs/movable-bridge.svg",
+  "confidence": "high"
+ },
+ "24": {
+  "file": "signs/slippery-road.svg",
+  "confidence": "high"
+ },
+ "25": {
+  "file": "signs/children.svg",
+  "confidence": "high"
+ },
+ "26": {
+  "file": "signs/domestic-animals.svg",
+  "confidence": "high"
+ },
+ "27": {
+  "file": "signs/wild-animals.svg",
+  "confidence": "high"
+ },
  "28": {
   "file": "signs/two-way-traffic.svg",
+  "confidence": "high"
+ },
+ "29": {
+  "file": "signs/roundabout-warning.svg",
+  "confidence": "high"
+ },
+ "30": {
+  "file": "signs/quay-riverbank.svg",
+  "confidence": "high"
+ },
+ "31": {
+  "file": "signs/loose-gravel.svg",
   "confidence": "high"
  },
  "32": {
@@ -87,12 +147,44 @@
   "file": "signs/give-way.svg",
   "confidence": "high"
  },
+ "41": {
+  "file": "signs/stop.svg",
+  "confidence": "high"
+ },
  "42": {
   "file": "signs/give-way-ahead.svg",
   "confidence": "high"
  },
+ "44": {
+  "file": "signs/intersection-priority.svg",
+  "confidence": "high"
+ },
  "45": {
   "file": "signs/give-way-single-lane.svg",
+  "confidence": "high"
+ },
+ "46": {
+  "file": "signs/end-priority-road.svg",
+  "confidence": "high"
+ },
+ "47": {
+  "file": "signs/junction-right.svg",
+  "confidence": "medium"
+ },
+ "48": {
+  "file": "signs/t-junction-right.svg",
+  "confidence": "high"
+ },
+ "49": {
+  "file": "signs/t-junction-left.svg",
+  "confidence": "high"
+ },
+ "52": {
+  "file": "signs/priority-road.svg",
+  "confidence": "high"
+ },
+ "53": {
+  "file": "signs/priority-over-oncoming.svg",
   "confidence": "high"
  },
  "54": {
@@ -103,6 +195,10 @@
   "file": "signs/no-entry.svg",
   "confidence": "high"
  },
+ "56": {
+  "file": "signs/no-overtaking.svg",
+  "confidence": "high"
+ },
  "57": {
   "file": "signs/min-distance.svg",
   "confidence": "high"
@@ -110,6 +206,10 @@
  "58": {
   "file": "signs/speed-limit-50.svg",
   "confidence": "medium"
+ },
+ "59": {
+  "file": "signs/no-horn.svg",
+  "confidence": "high"
  },
  "60": {
   "file": "signs/no-overtaking-trucks.svg",
@@ -199,12 +299,124 @@
   "file": "signs/end-speed-limit-50.svg",
   "confidence": "medium"
  },
+ "82": {
+  "file": "signs/end-no-overtaking.svg",
+  "confidence": "high"
+ },
  "83": {
   "file": "signs/end-no-overtaking-trucks.svg",
   "confidence": "high"
  },
  "84": {
   "file": "signs/no-parking.svg",
+  "confidence": "high"
+ },
+ "85": {
+  "file": "signs/no-stopping.svg",
+  "confidence": "high"
+ },
+ "93": {
+  "file": "signs/ahead-only.svg",
+  "confidence": "high"
+ },
+ "94": {
+  "file": "signs/turn-left.svg",
+  "confidence": "high"
+ },
+ "95": {
+  "file": "signs/turn-right.svg",
+  "confidence": "high"
+ },
+ "96": {
+  "file": "signs/turn-right-ahead.svg",
+  "confidence": "high"
+ },
+ "97": {
+  "file": "signs/turn-left-ahead.svg",
+  "confidence": "high"
+ },
+ "98": {
+  "file": "signs/turn-left-or-right.svg",
+  "confidence": "high"
+ },
+ "99": {
+  "file": "signs/ahead-or-right.svg",
+  "confidence": "high"
+ },
+ "100": {
+  "file": "signs/ahead-or-left.svg",
+  "confidence": "high"
+ },
+ "101": {
+  "file": "signs/keep-left.svg",
+  "confidence": "high"
+ },
+ "102": {
+  "file": "signs/keep-right.svg",
+  "confidence": "high"
+ },
+ "104": {
+  "file": "signs/roundabout-mandatory.svg",
+  "confidence": "high"
+ },
+ "105": {
+  "file": "signs/minimum-speed-30.svg",
+  "confidence": "high"
+ },
+ "106": {
+  "file": "signs/end-minimum-speed-30.svg",
+  "confidence": "high"
+ },
+ "107": {
+  "file": "signs/snow-chains-required.svg",
+  "confidence": "high"
+ },
+ "210": {
+  "file": "signs/hospital.svg",
+  "confidence": "high"
+ },
+ "218": {
+  "file": "signs/pedestrian-crossing.svg",
+  "confidence": "high"
+ },
+ "220": {
+  "file": "signs/sos.svg",
+  "confidence": "high"
+ },
+ "224": {
+  "file": "signs/dead-end.svg",
+  "confidence": "high"
+ },
+ "226": {
+  "file": "signs/recommended-speed-50.svg",
+  "confidence": "high"
+ },
+ "230": {
+  "file": "signs/tunnel.svg",
+  "confidence": "high"
+ },
+ "231": {
+  "file": "signs/bridge.svg",
+  "confidence": "medium"
+ },
+ "240": {
+  "file": "signs/parking.svg",
+  "confidence": "high"
+ },
+ "254": {
+  "file": "signs/fuel-station.svg",
+  "confidence": "high"
+ },
+ "256": {
+  "file": "signs/bus-stop.svg",
+  "confidence": "high"
+ },
+ "274": {
+  "file": "signs/road-police.svg",
+  "confidence": "medium"
+ },
+ "275": {
+  "file": "signs/road-works.svg",
   "confidence": "high"
  }
 }

@@ -1,0 +1,303 @@
+[
+ {
+  "file": "signs/bend-right.svg",
+  "nr": 4,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_destra.svg"
+ },
+ {
+  "file": "signs/bend-left.svg",
+  "nr": 5,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg"
+ },
+ {
+  "file": "signs/double-level-crossing.svg",
+  "nr": 11,
+  "author": "Gigillo83",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_Doppia_croce_di_Sant%27Andrea.svg"
+ },
+ {
+  "file": "signs/pedestrian-crossing-warning.svg",
+  "nr": 15,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pericoloso.svg"
+ },
+ {
+  "file": "signs/road-narrows-both.svg",
+  "nr": 19,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+ },
+ {
+  "file": "signs/road-narrows-left.svg",
+  "nr": 20,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_asimmetrica_a_sinistra.svg"
+ },
+ {
+  "file": "signs/road-narrows-right.svg",
+  "nr": 21,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_asimmetrica_a_destra.svg"
+ },
+ {
+  "file": "signs/movable-bridge.svg",
+  "nr": 22,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_ponte_mobile.svg"
+ },
+ {
+  "file": "signs/slippery-road.svg",
+  "nr": 24,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_sdrucciolevole.svg"
+ },
+ {
+  "file": "signs/children.svg",
+  "nr": 25,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_bambini.svg"
+ },
+ {
+  "file": "signs/domestic-animals.svg",
+  "nr": 26,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_domestici_vaganti.svg"
+ },
+ {
+  "file": "signs/wild-animals.svg",
+  "nr": 27,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_selvatici_vaganti.svg"
+ },
+ {
+  "file": "signs/roundabout-warning.svg",
+  "nr": 29,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_circolazione_rotatoria.svg"
+ },
+ {
+  "file": "signs/quay-riverbank.svg",
+  "nr": 30,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_sbocco_su_molo.svg"
+ },
+ {
+  "file": "signs/loose-gravel.svg",
+  "nr": 31,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_materiale_instabile.svg"
+ },
+ {
+  "file": "signs/stop.svg",
+  "nr": 41,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg"
+ },
+ {
+  "file": "signs/intersection-priority.svg",
+  "nr": 44,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_con_diritto_di_precedenza.svg"
+ },
+ {
+  "file": "signs/junction-right.svg",
+  "nr": 47,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_confluenza_dx.svg"
+ },
+ {
+  "file": "signs/t-junction-right.svg",
+  "nr": 48,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_a_T_con_diritto_di_precedenza_dx.svg"
+ },
+ {
+  "file": "signs/t-junction-left.svg",
+  "nr": 49,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_a_T_con_diritto_di_precedenza_sx.svg"
+ },
+ {
+  "file": "signs/priority-over-oncoming.svg",
+  "nr": 53,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_diritto_di_precedenza_nei_sensi_unici_alternati.svg"
+ },
+ {
+  "file": "signs/no-overtaking.svg",
+  "nr": 56,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sorpasso.svg"
+ },
+ {
+  "file": "signs/no-horn.svg",
+  "nr": 59,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg"
+ },
+ {
+  "file": "signs/end-no-overtaking.svg",
+  "nr": 82,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_del_divieto_di_sorpasso.svg"
+ },
+ {
+  "file": "signs/no-stopping.svg",
+  "nr": 85,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_fermata.svg"
+ },
+ {
+  "file": "signs/ahead-only.svg",
+  "nr": 93,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg"
+ },
+ {
+  "file": "signs/turn-left.svg",
+  "nr": 94,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg"
+ },
+ {
+  "file": "signs/turn-right.svg",
+  "nr": 95,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg"
+ },
+ {
+  "file": "signs/turn-right-ahead.svg",
+  "nr": 96,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_preavviso_di_direzione_obbligatoria_a_destra.svg"
+ },
+ {
+  "file": "signs/turn-left-ahead.svg",
+  "nr": 97,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_preavviso_di_direzione_obbligatoria_a_sinistra.svg"
+ },
+ {
+  "file": "signs/turn-left-or-right.svg",
+  "nr": 98,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzioni_consentite_a_destra_ed_a_sinistra.svg"
+ },
+ {
+  "file": "signs/ahead-or-right.svg",
+  "nr": 99,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzioni_consentite_a_dritto_ed_a_destra.svg"
+ },
+ {
+  "file": "signs/ahead-or-left.svg",
+  "nr": 100,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzioni_consentite_a_dritto_ed_a_sinistra.svg"
+ },
+ {
+  "file": "signs/keep-left.svg",
+  "nr": 101,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_sinistra.svg"
+ },
+ {
+  "file": "signs/keep-right.svg",
+  "nr": 102,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg"
+ },
+ {
+  "file": "signs/roundabout-mandatory.svg",
+  "nr": 104,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rotatoria.svg"
+ },
+ {
+  "file": "signs/minimum-speed-30.svg",
+  "nr": 105,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_minimo_di_velocit%C3%A0_(figura_II_85).svg"
+ },
+ {
+  "file": "signs/end-minimum-speed-30.svg",
+  "nr": 106,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_limite_minimo_di_velocit%C3%A0_30.svg"
+ },
+ {
+  "file": "signs/snow-chains-required.svg",
+  "nr": 107,
+  "author": "Flanker",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg"
+ },
+ {
+  "file": "signs/dead-end.svg",
+  "nr": 224,
+  "author": "Flanker",
+  "license": "Public Domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_senza_uscita.svg"
+ },
+ {
+  "file": "signs/bridge.svg",
+  "nr": 231,
+  "author": "Original: Ministero dei Lavori Pubblici Vectorization: Earthshaker13",
+  "license": "Public Domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Segnale_stradale_italiano_1981_-_ponte_(viabilit%C3%A0_ordinaria_-_senza_pannelli).svg"
+ },
+ {
+  "file": "signs/fuel-station.svg",
+  "nr": 254,
+  "author": "Gigillo83",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rifornimento.svg"
+ },
+ {
+  "file": "signs/bus-stop.svg",
+  "nr": 256,
+  "author": "Gigillo83",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Italian_traffic_sign_-_fermata_autobus.svg"
+ }
+]

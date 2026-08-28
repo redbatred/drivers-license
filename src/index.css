@@ -1028,6 +1028,17 @@ button {
 .cat-note b {
   color: var(--ink);
 }
+.signs-credits {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+.signs-credits a {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
 .signs-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

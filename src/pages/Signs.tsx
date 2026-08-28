@@ -118,6 +118,19 @@ export function Signs() {
       </motion.div>
 
       {filtered.length === 0 && <p className="empty">Asnjë sinjal nuk përputhet me kërkimin.</p>}
+
+      <p className="signs-credits">
+        Imazhet e sinjaleve vijnë nga{' '}
+        <a
+          href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Italy"
+          target="_blank"
+          rel="noreferrer"
+          className="link-underline"
+        >
+          Wikimedia Commons
+        </a>
+        , në Public Domain dhe CC BY-SA. Faleminderit autorëve përkatës.
+      </p>
     </div>
   )
 }
