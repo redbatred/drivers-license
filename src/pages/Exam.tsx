@@ -184,7 +184,7 @@ export function Exam() {
             Tjetra <ArrowRight size={16} />
           </button>
         ) : (
-          <button className="btn btn-accent" onClick={() => setSubmitted(true)}>
+          <button className="btn btn-primary" onClick={() => setSubmitted(true)}>
             Dorëzo provimin
           </button>
         )}
@@ -208,7 +208,7 @@ export function Exam() {
       </div>
 
       <div className="exam-submit-row">
-        <button className="btn btn-accent" onClick={() => setSubmitted(true)}>
+        <button className="btn btn-primary" onClick={() => setSubmitted(true)}>
           Dorëzo provimin ({answeredCount}/{questions.length})
         </button>
         <Link to="/" className="exam-quit">

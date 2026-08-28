@@ -510,7 +510,7 @@ button {
   margin-top: 0.9rem;
 }
 .accent-word {
-  color: var(--accent);
+  color: var(--ink);
 }
 .page-head {
   margin-bottom: 1.75rem;
@@ -613,7 +613,7 @@ button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--accent);
+  color: var(--ink-soft);
   font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
@@ -702,7 +702,7 @@ button {
   box-shadow: var(--shadow-md);
 }
 .sc-icon {
-  color: var(--accent);
+  color: var(--ink-soft);
   flex: none;
 }
 .sc-body {
@@ -722,7 +722,7 @@ button {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 .section-card:hover .sc-arrow {
-  color: var(--accent);
+  color: var(--ink);
   transform: translateX(3px);
 }
 .see-all {
@@ -783,7 +783,7 @@ button {
   gap: 0.9rem;
 }
 .topic-block-head > svg {
-  color: var(--accent);
+  color: var(--ink-soft);
   margin-top: 0.2rem;
 }
 .tb-title-row {
@@ -870,7 +870,7 @@ button {
   margin-top: 0.9rem;
   font-weight: 600;
   font-size: 0.9rem;
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 
 .reading {
@@ -900,7 +900,7 @@ button {
   font-family: var(--font-display);
   font-size: 1.5rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--ink);
 }
 .fact span {
   font-size: 0.78rem;
@@ -950,7 +950,7 @@ button {
   border-radius: 0.7rem;
 }
 .truk-callout svg {
-  color: var(--accent);
+  color: var(--ink-soft);
   flex: none;
   margin-top: 0.15rem;
 }
@@ -1245,7 +1245,7 @@ button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--accent);
+  color: var(--ink-soft);
   margin-bottom: 0.6rem;
 }
 .truk-card h3 {
@@ -1266,7 +1266,7 @@ button {
   margin-top: 0.9rem;
   font-weight: 600;
   font-size: 0.88rem;
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 @media (min-width: 640px) {
   .truk-grid {
@@ -1303,7 +1303,7 @@ button {
   gap: 1rem;
 }
 .exam-hero-left svg {
-  color: var(--accent-2);
+  color: var(--bg);
   flex: none;
 }
 .exam-hero h2 {
@@ -1320,7 +1320,7 @@ button {
   align-items: center;
   gap: 0.4rem;
   font-weight: 600;
-  color: var(--accent-2);
+  color: var(--bg);
   flex: none;
 }
 .quick-row {
@@ -1343,7 +1343,7 @@ button {
   box-shadow: var(--shadow-md);
 }
 .quick-card svg {
-  color: var(--accent);
+  color: var(--ink-soft);
   flex: none;
 }
 .quick-card h3 {
@@ -1378,7 +1378,7 @@ button {
   transform: translateY(-2px);
 }
 .topic-quiz-card svg {
-  color: var(--accent);
+  color: var(--ink-soft);
   flex: none;
 }
 .tq-title {

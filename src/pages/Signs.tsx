@@ -58,7 +58,7 @@ export function Signs() {
             aria-label="Kërko sinjal"
           />
         </div>
-        <button className="btn btn-accent cards-btn" onClick={() => setCards(true)}>
+        <button className="btn btn-primary cards-btn" onClick={() => setCards(true)}>
           <Layers size={17} /> Mëso me karta
         </button>
       </div>

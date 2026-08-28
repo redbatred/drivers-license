@@ -8,15 +8,16 @@ let inflight: Promise<ExplanationMap> | null = null
 function load(): Promise<ExplanationMap> {
   if (cache) return Promise.resolve(cache)
   if (inflight) return inflight
-  inflight = fetch('/explanations.json')
+  inflight = fetch('/explanations.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : {}))
     .then((json: ExplanationMap) => {
-      cache = json ?? {}
-      return cache
+      const m = json && typeof json === 'object' ? json : {}
+      if (Object.keys(m).length > 0) cache = m
+      return m
     })
-    .catch(() => {
-      cache = {}
-      return cache
+    .catch(() => ({}))
+    .finally(() => {
+      inflight = null
     })
   return inflight
 }
