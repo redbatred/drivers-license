@@ -26,43 +26,73 @@ const bank = raw as unknown as Bank
 
 // ------------------------------------------------------------------
 // Topic classification. The official bank ships without topic tags, so
-// we infer the theme from the statement text with ordered keyword rules.
-// Approximate by design; it powers topic-based practice, not the exam.
+// we infer the theme from the statement text. Rules run in priority order:
+// right-of-way scenes first, then sign/marking recognition, then the rest,
+// so a speed-limit *sign* lands under Sinjalet instead of leaking into
+// another theme by an incidental keyword. Approximate by design; it powers
+// topic practice and the exam's theme spread, not the exam's correctness.
 // ------------------------------------------------------------------
-const RULES: [string, RegExp][] = [
-  [
-    'perparesia',
-    /përparësi|i pari|kalon i par|kryqëzim|jep rrugë|jep përparës|radhën e kalimit/i,
-  ],
-  [
-    'siguria',
-    /alkool|pije alkoolike|dehje|drog|narkotik|substanca|lodhj|përgjum|gjum|rrip|jastëk ajror|airbag|ndihm[ëe]|plagos|aksident|hemorragj|gjakderdhj|fash|frymëmarrj|të aksidentuar|mbrojtj[ea] pasive/i,
-  ],
-  [
-    'distanca',
-    /distanc|hapësir[ëa] e frenimit|hapësir[ëa] e ndalimit|koh[ëa] e reagimit|kënd[e]? të verb|largësi[an] e sigurisë/i,
-  ],
-  [
-    'mjeti',
-    /gom[ao]|frena|sistemi i frenimit|amortizator|timon|drejtim[i]t? i mjetit|bateri|far[ao]|dritat|vaj[ir]|ftohj|motorr?i|karburator|marsh|abs\b|esp\b|akumulator|rrota/i,
-  ],
-  ['mjedisi', /mjedis|ndotj|konsum[i]? i karburantit|zhurm|akustik|gaz[e]?rat|tym[i]?/i],
-  [
-    'dokumentet',
-    /patent|leje drejtimi|leja e qarkullimit|sigurim|siguracion|kontroll[i]? teknik|kolaudim|dokument|targ[ao]|përgjegjësi[an]? civile|kod[i]? rrugor|gjob/i,
-  ],
-  ['parime', /shpejtësi|km\/h|km në orë|kufi[jr]|këmbësor|biçiklist|karrexhat|trotuar/i],
-  [
-    'rregulla',
-    /parakalim|tejkalim|pushim|parkim|ndalim qëndrimi|qëndrim|ngark|rimorkio|tërheq|manovr|prapavesht|kthim|sers|korsi[ns]/i,
-  ],
-]
-
 function classify(q: RawQuestion): string {
   const t = q.text
-  for (const [topic, re] of RULES) if (re.test(t)) return topic
-  if (/sinjal|figur|semafor|vij[ëaz]|panel|tabel/i.test(t) || q.figure != null)
+
+  // 1. Right-of-way: who goes first, giving way at junctions / roundabouts.
+  if (/përparësi|kush kalon i par|kalon i pari|i pari që kalon|radhën e kalimit|jepi? rrugë/i.test(t))
+    return 'perparesia'
+
+  // 2. Sign, road-marking and traffic-light recognition.
+  if (
+    /\bsinjali\b|\bsinjalet\b|sinjalistik|sinjalizimi horizontal|semafor|panel[ei] plotësues|vij[ëa] (e|të) |vijat |vendkalim|sinjal(i)? (rrezik|ndalim|detyrim|treguese|përparës)/i.test(
+      t,
+    )
+  )
     return 'sinjalet'
+
+  // 3. Safety factors: alcohol, drugs, fatigue, passive protection, first aid.
+  if (
+    /alkool|pije alkoolike|dehje|drog|narkotik|substanca|lodhj|përgjum|gjum|rrip[ai]?|jastëk ajror|airbag|ndihm[ëe]|plagos|aksident|hemorragj|gjakderdhj|fash|frymëmarrj|të aksidentuar|mbrojtj[ea] pasive|kask/i.test(
+      t,
+    )
+  )
+    return 'siguria'
+
+  if (
+    /distanc|hapësir[ëa] e (frenimit|ndalimit)|koh[ëa] e reagimit|kënd[e]? të verb|largësi[an] e sigurisë/i.test(
+      t,
+    )
+  )
+    return 'distanca'
+
+  if (
+    /gom[ao]|gomat|frena|sistemi i frenimit|amortizator|timon|drejtimi i mjetit|bateri|akumulator|karburator|motorr?i|\babs\b|\besp\b|rrota|far(at|ave|ash)|sistemi elektrik|vaj[ir]|ftohj/i.test(
+      t,
+    )
+  )
+    return 'mjeti'
+
+  if (/mjedis|ndotj|konsum.{0,14}karburant|zhurm|akustik|gaz[e]?rat|tym[i]?/i.test(t)) return 'mjedisi'
+
+  if (
+    /patent|leje drejtimi|leja e qarkullimit|sigurim|siguracion|kontroll[i]? teknik|kolaudim|dokument|targ[ao]|përgjegjësi[an]? civile|kod[i]? rrugor|gjob|karton jeshil/i.test(
+      t,
+    )
+  )
+    return 'dokumentet'
+
+  if (
+    /shpejtësi|km\/h|km në orë|kufi[jr]|këmbësor|biçiklist|karrexhat|trotuar|bankin|pjes[ëe]t e rrugës/i.test(
+      t,
+    )
+  )
+    return 'parime'
+
+  if (
+    /parakalim|tejkalim|pushim|parkim|ndalim qëndrimi|qëndrim|ngark|rimorkio|tërheq|manovr|prapaves|kthim|korsi|autostrad|marsh prapa/i.test(
+      t,
+    )
+  )
+    return 'rregulla'
+
+  if (q.figure != null) return 'sinjalet'
   return 'qarkullimi'
 }
 
@@ -208,8 +238,11 @@ function assemble(primary: Question[], backfill: Question[], n: number, maxFig =
 export function buildStratified(n: number, seed = Math.floor(Math.random() * 1e9)): Question[] {
   const themes = TOPICS.map((t) => t.id)
   const pools = themes.map((id) => byTopic(id))
+  // Weight by sqrt of pool size, not raw size: this compresses the very large
+  // signs pool so the exam stays balanced across themes, closer to the real
+  // "two questions per important theme, one per other" composition.
   const alloc = allocate(
-    pools.map((p) => p.length),
+    pools.map((p) => Math.sqrt(p.length)),
     n,
     1,
   )
