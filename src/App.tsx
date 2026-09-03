@@ -6,6 +6,7 @@ import { Lesson } from './pages/Lesson'
 import { Signs } from './pages/Signs'
 import { Tricks } from './pages/Tricks'
 import { Tests } from './pages/Tests'
+import { Dashboard } from './pages/Dashboard'
 import { Quiz } from './pages/Quiz'
 import { Practice } from './pages/Practice'
 import { Exam } from './pages/Exam'
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/meso" element={<Learn />} />
         <Route path="/meso/:id" element={<Lesson />} />
+        <Route path="/kroskoti" element={<Dashboard />} />
         <Route path="/sinjalet" element={<Signs />} />
         <Route path="/truket" element={<Tricks />} />
         <Route path="/teste" element={<Tests />} />

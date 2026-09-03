@@ -1,0 +1,21 @@
+{
+  "brake": { "file": "dashboard/brake.svg", "confidence": "high" },
+  "oil-pressure": { "file": "dashboard/oil-pressure.svg", "confidence": "high" },
+  "coolant-temp": { "file": "dashboard/coolant-temp.png", "confidence": "high" },
+  "battery": { "file": "dashboard/battery.svg", "confidence": "high" },
+  "seatbelt": { "file": "dashboard/seatbelt.svg", "confidence": "high" },
+  "airbag": { "file": "dashboard/airbag.svg", "confidence": "high" },
+  "door-open": { "file": "dashboard/door-open.svg", "confidence": "high" },
+  "check-engine": { "file": "dashboard/check-engine.png", "confidence": "high" },
+  "abs": { "file": "dashboard/abs.svg", "confidence": "high" },
+  "esp": { "file": "dashboard/esp.svg", "confidence": "medium" },
+  "tpms": { "file": "dashboard/tpms.svg", "confidence": "high" },
+  "low-fuel": { "file": "dashboard/low-fuel.svg", "confidence": "high" },
+  "power-steering": { "file": "dashboard/power-steering.png", "confidence": "high" },
+  "glow-plug": { "file": "dashboard/glow-plug.svg", "confidence": "high" },
+  "high-beam": { "file": "dashboard/high-beam.svg", "confidence": "high" },
+  "position-lights": { "file": "dashboard/position-lights.svg", "confidence": "high" },
+  "turn-signal": { "file": "dashboard/turn-signal.svg", "confidence": "high" },
+  "rear-fog": { "file": "dashboard/rear-fog.svg", "confidence": "high" },
+  "front-fog": { "file": "dashboard/front-fog.svg", "confidence": "high" }
+}

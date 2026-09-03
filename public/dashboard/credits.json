@@ -1,0 +1,72 @@
+[
+  {
+    "file": "dashboard/coolant-temp.png",
+    "id": "coolant-temp",
+    "author": "Soupeurfaive",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Engine_coolant_temperature.png"
+  },
+  {
+    "file": "dashboard/check-engine.png",
+    "id": "check-engine",
+    "author": "Soupeurfaive",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Engine_Malfunction_Indicator_Light.png"
+  },
+  {
+    "file": "dashboard/power-steering.png",
+    "id": "power-steering",
+    "author": "Soupeurfaive",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steering_failure.png"
+  },
+  {
+    "file": "dashboard/airbag.svg",
+    "id": "airbag",
+    "author": "Chris828 (de:Benutzer:chris828)",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Kontrollleuchte_Airbag.svg"
+  },
+  {
+    "file": "dashboard/seatbelt.svg",
+    "id": "seatbelt",
+    "author": "Chris828 (de:Benutzer:chris828)",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Kontrollleuchte_Gurtwarnung.svg"
+  },
+  {
+    "file": "dashboard/door-open.svg",
+    "id": "door-open",
+    "author": "Chris828 (de:Benutzer:chris828)",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Kontrollleuchte_Tuer_offen.svg"
+  },
+  {
+    "file": "dashboard/tpms.svg",
+    "id": "tpms",
+    "author": "Chris828 (de:Benutzer:chris828)",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Warnlampe_Druckverlust.svg"
+  },
+  {
+    "file": "dashboard/low-fuel.svg",
+    "id": "low-fuel",
+    "author": "Chris828 (de:Benutzer:chris828)",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Kontrollleuchte_Tanken.svg"
+  },
+  {
+    "file": "dashboard/front-fog.svg",
+    "id": "front-fog",
+    "author": "Chris828 (de:Benutzer:chris828)",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Kontrollleuchte_Nebelscheinwerfer.svg"
+  },
+  {
+    "file": "dashboard/position-lights.svg",
+    "id": "position-lights",
+    "author": "Chris828",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kontrollleuchte_Standlicht.svg"
+  }
+]

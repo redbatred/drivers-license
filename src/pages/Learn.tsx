@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Check, ChevronRight, Clock } from 'lucide-react'
+import { Check, ChevronRight, Clock, Gauge } from 'lucide-react'
 import { TopicIcon } from '../components/TopicIcon'
 import { Reveal, stagger, item } from '../components/Reveal'
 import { TOPICS } from '../data/topics'
@@ -71,6 +71,16 @@ export function Learn() {
           )
         })}
       </motion.div>
+
+      <Link to="/kroskoti" className="extra-card">
+        <Gauge size={22} strokeWidth={1.6} />
+        <div className="extra-body">
+          <span className="extra-tag">Ekstra · jashtë provimit</span>
+          <h3>Simbolet e kroskotit</h3>
+          <p>Dritat paralajmëruese në panelin e mjetit. Vetëm për njohuri, jo në provim.</p>
+        </div>
+        <ChevronRight size={18} className="ll-arrow" />
+      </Link>
     </div>
   )
 }
