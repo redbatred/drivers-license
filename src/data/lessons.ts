@@ -413,6 +413,74 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'kryqezimi',
+    topicId: 'perparesia',
+    title: 'Radha e kalimit dhe polici',
+    minutes: 4,
+    intro:
+      'Kur në kryqëzim ndeshen disa rregulla njëherësh, ndiq një renditje të qartë se kush ka fjalën e fundit.',
+    sections: [
+      {
+        heading: 'Renditja e përparësisë',
+        items: [
+          'Së pari kalojnë mjetet e emergjencës me sirenë dhe dritë blu.',
+          'Pastaj kanë përparësi treni dhe tramvaji.',
+          'Më pas vlen sinjali, semafori ose polici i trafikut.',
+          'Në fund, kur nuk ka asgjë tjetër, vlen rregulli i së djathtës.',
+        ],
+        truk: 'Emergjenca, tren e tramvaj, semafor e polic, pastaj djathtas.',
+      },
+      {
+        heading: 'Sinjalet e policit',
+        items: [
+          'Polici mbizotëron mbi semaforin dhe mbi sinjalet.',
+          'Kur të tregon gjoksin ose shpinën, duhet të ndalosh, si drita e kuqe.',
+          'Kur je nga ana e krahëve të shtrirë, mund të kalosh, si drita jeshile.',
+          'Krahu i ngritur lart do të thotë kujdes, si drita e verdhë.',
+        ],
+      },
+      {
+        heading: 'Semafori i fikur',
+        items: [
+          'Drita e verdhë që pulson e kthen kryqëzimin në të parregulluar.',
+          'Lëviz me kujdes dhe jepi përparësi mjetit që vjen nga e djathta.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'autostrada',
+    topicId: 'rregulla',
+    title: 'Autostrada dhe rrugët kryesore',
+    minutes: 4,
+    intro:
+      'Autostrada ka rregulla më të rrepta sepse shpejtësitë janë të larta. Këto pika dalin shpesh në provim.',
+    facts: [
+      { label: 'Shpejtësia maksimale', value: '130 km/h' },
+      { label: 'Dritat e shkurtra', value: 'gjithmonë' },
+    ],
+    sections: [
+      {
+        heading: 'Çfarë ndalohet',
+        items: [
+          'Ndalohet të ndalosh ose të parkosh në karrexhatë.',
+          'Ndalohet të kthehesh mbrapsht ose të ecësh me marsh prapa.',
+          'Ndalohet të hysh në korsinë e emergjencës, përveç rasteve të avarisë.',
+        ],
+        truk: 'Në autostradë kurrë mbrapa dhe kurrë ndalim pa nevojë.',
+      },
+      {
+        heading: 'Si sillesh',
+        items: [
+          'Mban dritat e shkurtra ndezur gjatë gjithë kohës.',
+          'Qëndro në korsinë e djathtë; korsitë e majta janë për parakalim.',
+          'Rrit distancën e sigurisë, sepse në shpejtësi të lartë frenimi zgjatet.',
+          'Hyrja bëhet duke përshtatur shpejtësinë në korsinë e ngadalësimit dhe dalja në korsinë e daljes.',
+        ],
+      },
+    ],
+  },
 ]
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(

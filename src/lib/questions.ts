@@ -2,7 +2,7 @@ import raw from '../data/questions.json'
 import { TOPICS } from '../data/topics'
 
 export interface RawQuestion {
-  nr: number | null
+  nr: number
   text: string
   figure: number | null
   answer: boolean
@@ -79,23 +79,15 @@ function looksTruncated(text: string): boolean {
   return false
 }
 
-// Some rows lost their `nr` during extraction and had their number columns
-// leak into the statement text (e.g. "1 28 Sinjali ne figure ..."). Strip the
-// stray leading numbers and give those rows a stable synthetic id so the clean
-// statement shows and bookmarks/stats still work.
-function cleanArtifact(t: string): string {
-  return t.replace(/^\s*\d+(?:\s+\d+){0,3}\s+/, '').trim()
-}
-
 export const QUESTIONS: Question[] = bank.questions
-  .map((q, idx) => ({
-    nr: q.nr ?? 900000 + idx,
-    text: q.nr == null ? cleanArtifact(q.text ?? '') : q.text ?? '',
+  .filter((q) => q.text && q.text.trim().length > 3 && !looksTruncated(q.text))
+  .map((q) => ({
+    nr: q.nr,
+    text: q.text,
     figure: q.figure,
     answer: q.answer,
+    topic: classify(q),
   }))
-  .filter((q) => q.text && q.text.trim().length > 3 && !looksTruncated(q.text))
-  .map((q) => ({ ...q, topic: classify(q) }))
 
 export const TOTAL_QUESTIONS = QUESTIONS.length
 export const SOURCE_LABEL = bank.source

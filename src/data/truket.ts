@@ -119,6 +119,96 @@ export const TRUKET: Truk[] = [
       'Kontrollo rregullisht presionin dhe trashësinë e gomave. Kufiri ligjor i profilit është 1.6 mm; nën këtë vlerë goma humbet kapjen, sidomos në rrugë të lagësht.',
     lesson: 'mjeti',
   },
+  {
+    id: 'ngjyrat-treguese',
+    tag: 'Sinjalet',
+    title: 'Ngjyra tregon llojin e rrugës',
+    tip: 'Jeshile = autostradë, blu = jashtë qytetit, e bardhë = qytet.',
+    detail:
+      'Te sinjalet treguese, ngjyra e sfondit tregon llojin e rrugës: jeshile për autostradën, blu për rrugët interurbane, e bardhë për rrugët brenda qytetit dhe kafe për vendet turistike.',
+    lesson: 'sinjalet-hyrje',
+  },
+  {
+    id: 'radha-kalimit',
+    tag: 'Përparësia',
+    title: 'Radha e kalimit',
+    tip: 'Emergjenca → tren e tramvaj → semafor e polic → djathtas.',
+    detail:
+      'Kur ke dyshime se kush kalon i pari: fillimisht mjetet e emergjencës, pastaj treni dhe tramvaji, pastaj vlen semafori ose polici, dhe në fund rregulli i së djathtës.',
+    lesson: 'kryqezimi',
+  },
+  {
+    id: 'polici-semafori',
+    tag: 'Përparësia',
+    title: 'Polici mbi semaforin',
+    tip: 'Krahë nga ti = ndalo; krahë anash = kalo; krah lart = kujdes.',
+    detail:
+      'Polici i trafikut mbizotëron mbi semaforin dhe sinjalet. Kur të tregon shpinën ose gjoksin duhet të ndalosh; kur je anash krahëve mund të kalosh; krahu i ngritur lart do të thotë kujdes, si drita e verdhë.',
+    lesson: 'kryqezimi',
+  },
+  {
+    id: 'tejkalimi',
+    tag: 'Rregullat',
+    title: 'Parakalo vetëm majtas',
+    tip: 'Parakalimi bëhet nga e majta, kurrë në kthesa, kurrize a kryqëzime.',
+    detail:
+      'Parakalimi kryhet nga e majta dhe ndalohet kur dukshmëria është e kufizuar: në kthesa, në kurrize, në kryqëzime, në kalime në nivel dhe kur vija në mes është e vazhduar.',
+    lesson: 'parakalimi',
+  },
+  {
+    id: 'parkimi',
+    tag: 'Rregullat',
+    title: 'Pushim ndryshon nga qëndrim',
+    tip: 'Ndalim pushimi: mos parko. Ndalim qëndrimi: as mos u ndal.',
+    detail:
+      'Te "Ndalim pushimi" nuk mund të parkosh, por një ndalesë e shkurtër lejohet. Te "Ndalim qëndrimi" nuk lejohet as ndalesa e shkurtër, përveç rasteve të detyruara nga trafiku.',
+    lesson: 'parakalimi',
+  },
+  {
+    id: 'autostrada',
+    tag: 'Rregullat',
+    title: 'Në autostradë kurrë mbrapa',
+    tip: 'Nuk ndalon, nuk kthehesh, nuk ecën mbrapsht.',
+    detail:
+      'Në autostradë ndalohet të ndalosh, të kthehesh ose të ecësh mbrapsht. Korsia e emergjencës përdoret vetëm në rast avarie, dhe dritat e shkurtra mbahen ndezur gjithmonë.',
+    lesson: 'autostrada',
+  },
+  {
+    id: 'semafori-fikur',
+    tag: 'Përparësia',
+    title: 'Semafori i fikur',
+    tip: 'Drita e verdhë pulson: kalo me kujdes, përparësi nga djathta.',
+    detail:
+      'Kur semafori nuk punon ose tregon dritë të verdhë që pulson, kryqëzimi kthehet në të parregulluar: lëviz me kujdes dhe jepi përparësi mjetit që vjen nga e djathta.',
+    lesson: 'kryqezimi',
+  },
+  {
+    id: 'mjegulla',
+    tag: 'Rregullat',
+    title: 'Feneri i pasëm vetëm nën 50 m',
+    tip: 'Feneri i pasëm i mjegullës ndizet vetëm kur dukshmëria bie nën 50 m.',
+    detail:
+      'Feneri i pasëm i mjegullës verbon mjetet pas teje, prandaj përdoret vetëm kur dukshmëria është shumë e ulët, nën 50 metra. Fike sapo moti përmirësohet.',
+    lesson: 'dritat-rripi',
+  },
+  {
+    id: 'mosha-b',
+    tag: 'Ligji',
+    title: 'Kategoria B në 18 vjeç',
+    tip: 'B-ja merret në 18 vjeç; fillimisht teoria, pastaj praktika.',
+    detail:
+      'Mosha minimale për kategorinë B është 18 vjeç. Duhet një certifikatë mjekësore dhe kalohet fillimisht provimi teorik e më pas ai praktik.',
+    lesson: 'provimi',
+  },
+  {
+    id: 'gomat-dimer',
+    tag: 'Mjeti',
+    title: 'Nën 7°C, goma dimërore',
+    tip: 'Në të ftohtë gomat dimërore mbajnë më mirë; zinxhirë kur e kërkon sinjali.',
+    detail:
+      'Në temperatura nën 7°C gomat dimërore kanë kapje shumë më të mirë. Kur sinjali blu e kërkon, vendosja e zinxhirëve të borës bëhet e detyrueshme.',
+    lesson: 'mjeti',
+  },
 ]
 
 export const TRUK_TAGS = Array.from(new Set(TRUKET.map((t) => t.tag)))
