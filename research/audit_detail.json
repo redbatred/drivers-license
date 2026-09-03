@@ -1,0 +1,35 @@
+{
+  "fuzzy_recovered": [
+    {
+      "nr": 283,
+      "text": "Sinjali në figurë paralajmëron drejtimin e erës, për ngritjen dhe uljen e avionëve. Ndryshe…",
+      "match": "sinjali ne figure paralajmeron drejtimin e eres per ngritjen dhe uljen e avioneve"
+    },
+    {
+      "nr": 1415,
+      "text": "Kur dalim nga garazhi apo vendpushimi i mjetit dhe duam të hyjmë në rrjedhën e trafikut dhe karrexhata është me dy sense, është e detyrueshme të japim përparësi nga e majta dhe nga e",
+      "match": "kur dalim nga garazhi apo vendpushimi i mjetit dhe duam te hyjme ne rrjedhen e trafikut dhe karrexhata eshte me dy sense eshte e detyrueshme te japim perparesi nga e majta dhe nga e djathta"
+    },
+    {
+      "nr": 2057,
+      "text": "Mjeti në avari (me defekt) që tërhiqet, në rast se sinjalizimi i ndritshëm i rrezikut nuk funksionon, duhet të ketë prapa panelin për ngarkesat e varura ose sinjalin e lëvizshëm të",
+      "match": "mjeti ne avari me defekt qe terhiqet ne rast se sinjalizimi i ndritshem i rrezikut nuk funksionon duhet te kete prapa panelin per ngarkesat e varura ose sinjalin e levizshem te rrezikut"
+    }
+  ],
+  "truly_missing": [],
+  "extras_sample": [
+    {
+      "nr": 283,
+      "text": "Sinjali në figurë paralajmëron drejtimin e erës, për ngritjen dhe uljen e avionëve."
+    },
+    {
+      "nr": 1415,
+      "text": "Kur dalim nga garazhi apo vendpushimi i mjetit dhe duam të hyjmë në rrjedhën e trafikut dhe karrexhata është me dy sense, është e detyrueshme të japim përparësi nga e majta dhe nga e djathta."
+    },
+    {
+      "nr": 2057,
+      "text": "Mjeti në avari (me defekt) që tërhiqet, në rast se sinjalizimi i ndritshëm i rrezikut nuk funksionon, duhet të ketë prapa panelin për ngarkesat e varura ose sinjalin e lëvizshëm të rrezikut."
+    }
+  ],
+  "extras_count": 3
+}

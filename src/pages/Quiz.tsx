@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 import { QuestionView } from '../components/QuestionView'
 import { TOPIC_BY_ID } from '../data/topics'
-import { byTopic, sampleDiverse, QUESTIONS, buildFromNrs, type Question } from '../lib/questions'
+import { byTopic, sampleDiverse, buildStratified, buildFromNrs, type Question } from '../lib/questions'
 import { useProgress } from '../lib/store'
 
 const QUIZ_SIZE = 20
@@ -30,7 +30,7 @@ export function Quiz() {
   const questions = useMemo<Question[]>(() => {
     if (isMistakes) return buildFromNrs(wrongQuestions).slice(0, 30)
     if (topic && TOPIC_BY_ID[topic]) return sampleDiverse(byTopic(topic), QUIZ_SIZE, seed)
-    return sampleDiverse(QUESTIONS, QUIZ_SIZE, seed)
+    return buildStratified(QUIZ_SIZE, seed)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic, isMistakes, seed])
 

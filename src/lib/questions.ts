@@ -1,4 +1,5 @@
 import raw from '../data/questions.json'
+import { TOPICS } from '../data/topics'
 
 export interface RawQuestion {
   nr: number | null
@@ -164,12 +165,73 @@ export function sampleDiverse(
   return out
 }
 
+/** Largest-remainder split of `total` across `weights`, with a floor for every
+ *  positive weight so no theme is left out. */
+function allocate(weights: number[], total: number, floor = 1): number[] {
+  const alloc = weights.map((w) => (w > 0 ? floor : 0))
+  const remaining = total - alloc.reduce((a, b) => a + b, 0)
+  if (remaining <= 0) return alloc
+  const wsum = weights.reduce((a, b) => a + b, 0)
+  const ideal = weights.map((w) => (remaining * w) / wsum)
+  ideal.forEach((v, i) => (alloc[i] += Math.floor(v)))
+  let left = remaining - ideal.reduce((a, v) => a + Math.floor(v), 0)
+  const order = ideal
+    .map((v, i) => ({ i, frac: v - Math.floor(v) }))
+    .sort((a, b) => b.frac - a.frac)
+  for (let k = 0; k < left; k++) alloc[order[k % order.length].i]++
+  return alloc
+}
+
+/** Combine a prioritized `primary` set with `backfill`, keeping `n` unique
+ *  questions and never repeating a figure more than `maxFig` times. */
+function assemble(primary: Question[], backfill: Question[], n: number, maxFig = 2): Question[] {
+  const out: Question[] = []
+  const seen = new Set<number>()
+  const figCount = new Map<number, number>()
+  const add = (q: Question) => {
+    if (out.length >= n || seen.has(q.nr)) return
+    if (q.figure != null) {
+      const c = figCount.get(q.figure) ?? 0
+      if (c >= maxFig) return
+      figCount.set(q.figure, c + 1)
+    }
+    out.push(q)
+    seen.add(q.nr)
+  }
+  for (const q of primary) add(q)
+  for (const q of backfill) {
+    if (out.length >= n) break
+    add(q)
+  }
+  return out
+}
+
 /**
- * Build a 40-question exam that mirrors the real test: a spread across the
- * whole official bank, with no single figure shown more than twice.
+ * Build an `n`-question test the way the real DPSHTRR exam is composed: it
+ * covers EVERY theme (not a flat uniform draw). Each theme gets at least one
+ * question; the rest are spread in proportion to how large that theme is in the
+ * official bank, so signs and priority dominate while vehicle, first aid,
+ * environment and documents always appear too. No figure repeats more than twice.
  */
+export function buildStratified(n: number, seed = Math.floor(Math.random() * 1e9)): Question[] {
+  const themes = TOPICS.map((t) => t.id)
+  const pools = themes.map((id) => byTopic(id))
+  const alloc = allocate(
+    pools.map((p) => p.length),
+    n,
+    1,
+  )
+  const primary = themes.flatMap((_, i) =>
+    sampleDiverse(pools[i], Math.min(alloc[i], pools[i].length), seed + i * 97),
+  )
+  const backfill = shuffle(QUESTIONS, seed + 4242)
+  const picked = assemble(shuffle(primary, seed + 13), backfill, n, 2)
+  return shuffle(picked, seed + 7)
+}
+
+/** The 40-question exam simulation, composed like the real DPSHTRR test. */
 export function buildExam(seed = Math.floor(Math.random() * 1e9)): Question[] {
-  return sampleDiverse(QUESTIONS, 40, seed)
+  return buildStratified(40, seed)
 }
 
 export function buildFromNrs(nrs: number[]): Question[] {
