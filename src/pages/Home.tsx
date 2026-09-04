@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
+  Flame,
   GraduationCap,
   Signpost,
   Lightbulb,
   ClipboardList,
-  Timer,
 } from 'lucide-react'
 import { Reveal, stagger, item } from '../components/Reveal'
+import { Gauge } from '../components/Gauge'
 import { useProgress } from '../lib/store'
-import { TOTAL_QUESTIONS } from '../lib/questions'
-import { LESSONS } from '../data/lessons'
-import { SIGNS } from '../data/signs'
+import { computeReadiness } from '../lib/readiness'
+import { dueForReview } from '../lib/store'
 import { TRUKET } from '../data/truket'
 
 const sections = [
@@ -23,112 +23,85 @@ const sections = [
 ]
 
 export function Home() {
-  const exams = useProgress((s) => s.examHistory)
-  const learned = useProgress((s) => s.learnedSigns.length)
-  const read = useProgress((s) => s.readLessons.length)
-  const last = exams[0]
+  const s = useProgress()
+  const readiness = computeReadiness(s.examHistory, s.topicStats, s.answeredCount)
 
-  const lessonPct = Math.round((read / LESSONS.length) * 100)
-  const signPct = Math.round((learned / SIGNS.length) * 100)
+  const seen = Object.values(s.topicStats).reduce((a, t) => a + t.seen, 0)
+  const correct = Object.values(s.topicStats).reduce((a, t) => a + t.correct, 0)
+  const accuracy = seen ? Math.round((correct / seen) * 100) : 0
+  const passed = s.examHistory.filter((e) => e.passed).length
+  const due = dueForReview(s.srs, s.wrongQuestions)
+
+  const target =
+    due.length > 0
+      ? { to: '/teste/rishikim', label: `Rishiko ${due.length} pyetje` }
+      : { to: '/provim', label: s.examHistory.length ? 'Bëj një provim' : 'Bëj provimin e parë' }
 
   return (
     <div className="wrap">
-      {/* Hero */}
-      <section className="hero">
-        <Reveal className="hero-copy">
-          <p className="eyebrow">Autoshkolla · Kategoria B · Shqip</p>
-          <h1>
-            Mëso teorinë dhe <span className="accent-word">kalo provimin</span> me qetësi.
-          </h1>
-          <p className="lede">
-            Gjithçka që të duhet për provimin teorik në Shqipëri, në një vend: sinjalet,
-            rregullat, truket për t’i mbajtur mend dhe testet me pyetjet zyrtare.
-          </p>
-          <div className="hero-cta">
-            <Link to="/provim" className="btn btn-primary">
-              Bëj një provim <ArrowRight size={18} />
-            </Link>
-            <Link to="/meso" className="btn btn-ghost">
-              Fillo të mësosh
-            </Link>
-          </div>
-        </Reveal>
+      <Reveal>
+        <p className="eyebrow">Autoshkolla · Kategoria B · Shqip</p>
+        <h1 className="dash-title">Mëso teorinë dhe kalo provimin.</h1>
+      </Reveal>
 
-        <Reveal delay={0.12} className="hero-card">
-          <div className="exam-card">
-            <div className="exam-card-head">
-              <Timer size={18} strokeWidth={1.8} />
-              <span>Provimi teorik</span>
-            </div>
-            <div className="exam-stats">
-              <div>
-                <b className="nums">40</b>
-                <span>pyetje</span>
-              </div>
-              <div>
-                <b className="nums">40</b>
-                <span>minuta</span>
-              </div>
-              <div>
-                <b className="nums">4</b>
-                <span>gabime max</span>
-              </div>
-            </div>
-            <p className="exam-note">
-              Bazuar në {TOTAL_QUESTIONS.toLocaleString('sq')} pyetje nga banka zyrtare e
-              DPSHTRR.
-            </p>
+      {/* Dashboard */}
+      <Reveal delay={0.06}>
+        <div className="dashboard card">
+          <div className="dash-gauge">
+            <Gauge readiness={readiness} />
           </div>
-        </Reveal>
-      </section>
-
-      {/* Progress strip */}
-      {(read > 0 || learned > 0 || last) && (
-        <Reveal delay={0.05}>
-          <div className="mini-progress card">
-            {last && (
-              <Link to="/progresi" className="mp-item">
-                <span className="mp-label">Provimi i fundit</span>
-                <span className={'mp-value nums ' + (last.passed ? 'good' : 'bad')}>
-                  {last.correct}/{last.total}
+          <div className="dash-main">
+            <div className="dash-streak">
+              <Flame size={18} strokeWidth={1.9} className={s.streakDays > 0 ? 'lit' : ''} />
+              {s.streakDays > 0 ? (
+                <span>
+                  <b className="nums">{s.streakDays}</b> ditë rresht
                 </span>
-                <span className="mp-sub">{last.passed ? 'Kaluar' : 'Përsërite'}</span>
+              ) : (
+                <span>Fillo serinë tënde sot</span>
+              )}
+            </div>
+            <div className="dash-actions">
+              <Link to={target.to} className="btn btn-primary">
+                {target.label} <ArrowRight size={17} />
               </Link>
-            )}
-            <Link to="/meso" className="mp-item">
-              <span className="mp-label">Mësimet</span>
-              <span className="mp-value nums">{lessonPct}%</span>
-              <span className="mp-sub">
-                {read}/{LESSONS.length} të lexuara
-              </span>
-            </Link>
-            <Link to="/sinjalet" className="mp-item">
-              <span className="mp-label">Sinjalet</span>
-              <span className="mp-value nums">{signPct}%</span>
-              <span className="mp-sub">
-                {learned}/{SIGNS.length} të mësuara
-              </span>
-            </Link>
+              <Link to="/provim" className="btn btn-ghost">
+                Simulim provimi
+              </Link>
+            </div>
+            <div className="dash-stats">
+              <div>
+                <b className="nums">{s.answeredCount.toLocaleString('sq')}</b>
+                <span>përgjigje</span>
+              </div>
+              <div>
+                <b className="nums">{accuracy}%</b>
+                <span>saktësi</span>
+              </div>
+              <div>
+                <b className="nums">{passed}</b>
+                <span>provime</span>
+              </div>
+              <div>
+                <b className="nums">{s.learnedSigns.length}</b>
+                <span>sinjale</span>
+              </div>
+            </div>
           </div>
-        </Reveal>
-      )}
+        </div>
+      </Reveal>
 
       {/* Section cards */}
-      <motion.div
-        className="section-grid"
-        variants={stagger}
-        initial="hidden"
-        animate="show"
-      >
-        {sections.map((s) => {
-          const Icon = s.icon
+      <motion.div className="section-grid" variants={stagger} initial="hidden" animate="show">
+        {sections.map((sec) => {
+          const Icon = sec.icon
           return (
-            <motion.div key={s.to} variants={item}>
-              <Link to={s.to} className="section-card">
+            <motion.div key={sec.to} variants={item}>
+              <Link to={sec.to} className="section-card">
                 <Icon size={24} strokeWidth={1.6} className="sc-icon" />
                 <div className="sc-body">
-                  <h3>{s.label}</h3>
-                  <p>{s.desc}</p>
+                  <h3>{sec.label}</h3>
+                  <p>{sec.desc}</p>
                 </div>
                 <ArrowRight size={18} className="sc-arrow" />
               </Link>

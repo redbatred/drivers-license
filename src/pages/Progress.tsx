@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Trash2, Check, X } from 'lucide-react'
+import { Trash2, Check, X, Flame } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
-import { useProgress } from '../lib/store'
+import { useProgress, localDay, type ExamResult } from '../lib/store'
 import { TOPICS } from '../data/topics'
 import { LESSONS } from '../data/lessons'
 import { SIGNS } from '../data/signs'
@@ -35,6 +35,75 @@ function Ring({ pct }: { pct: number }) {
   )
 }
 
+/** Line chart of exam scores over time, with the 90% pass threshold. */
+function ExamTrend({ history }: { history: ExamResult[] }) {
+  const data = [...history].reverse().map((e) => (e.correct / e.total) * 100)
+  const W = 320
+  const H = 120
+  const pad = 10
+  const n = data.length
+  const x = (i: number) => (n === 1 ? W / 2 : pad + (i / (n - 1)) * (W - 2 * pad))
+  const y = (v: number) => pad + (1 - v / 100) * (H - 2 * pad)
+  const pts = data.map((v, i): [number, number] => [x(i), y(v)])
+  const line = pts.map((p) => p.join(',')).join(' ')
+  const passY = y(90)
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="trend" preserveAspectRatio="none">
+      <line
+        x1={pad}
+        x2={W - pad}
+        y1={passY}
+        y2={passY}
+        stroke="var(--success)"
+        strokeDasharray="4 4"
+        strokeWidth="1"
+        opacity="0.7"
+      />
+      {n >= 2 && (
+        <polygon
+          points={`${pad},${H - pad} ${line} ${W - pad},${H - pad}`}
+          fill="var(--accent)"
+          opacity="0.08"
+        />
+      )}
+      {n >= 2 && (
+        <polyline points={line} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" />
+      )}
+      {pts.map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r="3" fill="var(--accent)" />
+      ))}
+    </svg>
+  )
+}
+
+/** GitHub-style heatmap of the last ~13 weeks of study days. */
+function StreakCalendar({ days }: { days: string[] }) {
+  const set = new Set(days)
+  const weeks = 13
+  const total = weeks * 7
+  const today = new Date()
+  const cells: { key: string; active: boolean }[] = []
+  for (let k = total - 1; k >= 0; k--) {
+    const d = new Date()
+    d.setDate(today.getDate() - k)
+    const key = localDay(d)
+    cells.push({ key, active: set.has(key) })
+  }
+  return (
+    <div className="cal">
+      {Array.from({ length: weeks }).map((_, w) => (
+        <div key={w} className="cal-col">
+          {Array.from({ length: 7 }).map((_, r) => {
+            const c = cells[w * 7 + r]
+            return <span key={r} className={'cal-cell' + (c?.active ? ' on' : '')} title={c?.key} />
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const dt = (n: number) => {
   try {
     return new Date(n).toLocaleDateString('sq-AL', { day: 'numeric', month: 'short' })
@@ -44,7 +113,16 @@ const dt = (n: number) => {
 }
 
 export function Progress() {
-  const { topicStats, examHistory, learnedSigns, readLessons, resetProgress } = useProgress()
+  const {
+    topicStats,
+    examHistory,
+    learnedSigns,
+    readLessons,
+    resetProgress,
+    streakDays,
+    bestStreak,
+    activeDays,
+  } = useProgress()
 
   const totalSeen = Object.values(topicStats).reduce((a, t) => a + t.seen, 0)
   const totalCorrect = Object.values(topicStats).reduce((a, t) => a + t.correct, 0)
@@ -108,6 +186,36 @@ export function Progress() {
               </div>
             </div>
           </div>
+
+          <section className="prog-section">
+            <h2>Seria jote</h2>
+            <div className="streak-card card">
+              <div className="streak-nums">
+                <div>
+                  <b className="nums">
+                    <Flame size={20} strokeWidth={1.9} className={streakDays > 0 ? 'lit' : ''} />
+                    {streakDays}
+                  </b>
+                  <span>ditë rresht</span>
+                </div>
+                <div>
+                  <b className="nums">{bestStreak}</b>
+                  <span>seria më e gjatë</span>
+                </div>
+              </div>
+              <StreakCalendar days={activeDays} />
+            </div>
+          </section>
+
+          {examHistory.length > 0 && (
+            <section className="prog-section">
+              <h2>Ecuria e provimeve</h2>
+              <div className="trend-card card">
+                <ExamTrend history={examHistory} />
+                <p className="trend-note">Vija me pika tregon kufirin e kalimit (90%).</p>
+              </div>
+            </section>
+          )}
 
           {examHistory.length > 0 && (
             <section className="prog-section">

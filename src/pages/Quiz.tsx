@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 import { QuestionView } from '../components/QuestionView'
 import { TOPIC_BY_ID } from '../data/topics'
 import { byTopic, sampleDiverse, buildStratified, buildFromNrs, type Question } from '../lib/questions'
-import { useProgress } from '../lib/store'
+import { useProgress, dueForReview } from '../lib/store'
 
 const QUIZ_SIZE = 20
 
@@ -13,26 +13,41 @@ export function Quiz() {
   const { topic } = useParams()
   const { pathname } = useLocation()
   const isMistakes = pathname.endsWith('/gabimet')
+  const isReview = pathname.endsWith('/rishikim')
+  const isSaved = pathname.endsWith('/ruajtura')
 
   const recordAnswer = useProgress((s) => s.recordAnswer)
   const bookmarks = useProgress((s) => s.bookmarks)
   const toggleBookmark = useProgress((s) => s.toggleBookmark)
   const wrongQuestions = useProgress((s) => s.wrongQuestions)
+  const srs = useProgress((s) => s.srs)
 
-  const title = isMistakes
-    ? 'Përsërit gabimet'
-    : topic && TOPIC_BY_ID[topic]
-      ? TOPIC_BY_ID[topic].title
-      : 'Pyetje të rastit'
+  const title = isReview
+    ? 'Rishikim i zgjuar'
+    : isSaved
+      ? 'Të ruajtura'
+      : isMistakes
+        ? 'Përsërit gabimet'
+        : topic && TOPIC_BY_ID[topic]
+          ? TOPIC_BY_ID[topic].title
+          : 'Pyetje të rastit'
+
+  const emptyMsg = isReview
+    ? 'Nuk ke pyetje për të rishikuar tani. Rikthehu më vonë ose bëj një kuiz.'
+    : isSaved
+      ? 'Nuk ke ruajtur asnjë pyetje ende. Trokit ikonën e faqerojtësit te një pyetje për ta ruajtur.'
+      : 'Nuk ka pyetje për të shfaqur këtu ende.'
 
   // Build a fresh set once per mount / per "new set" bump.
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9))
   const questions = useMemo<Question[]>(() => {
+    if (isReview) return buildFromNrs(dueForReview(srs, wrongQuestions)).slice(0, 30)
+    if (isSaved) return buildFromNrs(bookmarks)
     if (isMistakes) return buildFromNrs(wrongQuestions).slice(0, 30)
     if (topic && TOPIC_BY_ID[topic]) return sampleDiverse(byTopic(topic), QUIZ_SIZE, seed)
     return buildStratified(QUIZ_SIZE, seed)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topic, isMistakes, seed])
+  }, [topic, isMistakes, isReview, isSaved, seed])
 
   const [i, setI] = useState(0)
   const [chosen, setChosen] = useState<boolean | null>(null)
@@ -54,7 +69,7 @@ export function Quiz() {
       <div className="wrap">
         <QuizHeader title={title} />
         <div className="empty-state card">
-          <p>Nuk ka pyetje për të shfaqur këtu ende.</p>
+          <p>{emptyMsg}</p>
           <Link to="/teste" className="btn btn-primary">
             Kthehu te testet
           </Link>

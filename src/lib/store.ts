@@ -10,11 +10,26 @@ export interface ExamResult {
   total: number
   passed: boolean
   durationSec: number
+  themeBreakdown?: Record<string, { correct: number; total: number }>
 }
 
 interface TopicStat {
   seen: number
   correct: number
+}
+
+export interface SrsCard {
+  box: number // 0..5 Leitner box; higher = better known
+  due: number // timestamp when it should be reviewed again
+}
+
+const DAY = 86_400_000
+const SRS_DAYS = [0, 1, 3, 7, 16, 30]
+
+export function localDay(d = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+    d.getDate(),
+  ).padStart(2, '0')}`
 }
 
 interface ProgressState {
@@ -27,6 +42,11 @@ interface ProgressState {
   bookmarks: number[]
   answeredCount: number
   practicePos: Record<string, number>
+  srs: Record<number, SrsCard>
+  streakDays: number
+  bestStreak: number
+  lastActiveDay: string
+  activeDays: string[]
 
   setTheme: (t: Theme) => void
   setPracticePos: (scope: string, index: number) => void
@@ -48,6 +68,45 @@ const empty = {
   bookmarks: [] as number[],
   answeredCount: 0,
   practicePos: {} as Record<string, number>,
+  srs: {} as Record<number, SrsCard>,
+  streakDays: 0,
+  bestStreak: 0,
+  lastActiveDay: '',
+  activeDays: [] as string[],
+}
+
+/** Advance the daily streak / active-day log when a study action happens. */
+function bumpStreak(s: ProgressState): Partial<ProgressState> {
+  const today = localDay()
+  if (s.lastActiveDay === today) return {}
+  const yesterday = localDay(new Date(Date.now() - DAY))
+  const streakDays = s.lastActiveDay === yesterday ? s.streakDays + 1 : 1
+  const activeDays = Array.from(new Set([...s.activeDays, today])).slice(-180)
+  return {
+    lastActiveDay: today,
+    streakDays,
+    bestStreak: Math.max(s.bestStreak, streakDays),
+    activeDays,
+  }
+}
+
+/** Leitner update: right answer moves the card up a box, wrong resets to 0. */
+function bumpSrs(srs: Record<number, SrsCard>, nr: number, correct: boolean): Record<number, SrsCard> {
+  const cur = srs[nr] ?? { box: 0, due: 0 }
+  const box = correct ? Math.min(5, cur.box + 1) : 0
+  return { ...srs, [nr]: { box, due: Date.now() + SRS_DAYS[box] * DAY } }
+}
+
+/** Question numbers currently due for spaced-repetition review (not yet mastered). */
+export function dueForReview(srs: Record<number, SrsCard>, wrong: number[]): number[] {
+  const now = Date.now()
+  const due = Object.entries(srs)
+    .filter(([, c]) => c.box < 5 && c.due <= now)
+    .sort((a, b) => a[1].box - b[1].box || a[1].due - b[1].due)
+    .map(([nr]) => Number(nr))
+  const seen = new Set(due)
+  for (const nr of wrong) if (!seen.has(nr)) due.push(nr)
+  return due
 }
 
 export const useProgress = create<ProgressState>()(
@@ -73,12 +132,11 @@ export const useProgress = create<ProgressState>()(
 
       markLesson: (id) =>
         set((s) => ({
-          readLessons: s.readLessons.includes(id)
-            ? s.readLessons
-            : [...s.readLessons, id],
+          ...(s.readLessons.includes(id) ? {} : bumpStreak(s)),
+          readLessons: s.readLessons.includes(id) ? s.readLessons : [...s.readLessons, id],
         })),
 
-      addExam: (r) => set((s) => ({ examHistory: [r, ...s.examHistory].slice(0, 40) })),
+      addExam: (r) => set((s) => ({ examHistory: [r, ...s.examHistory].slice(0, 60) })),
 
       recordAnswer: (nr, correct, topic) =>
         set((s) => {
@@ -87,12 +145,14 @@ export const useProgress = create<ProgressState>()(
           if (correct) wrong.delete(nr)
           else wrong.add(nr)
           return {
+            ...bumpStreak(s),
             answeredCount: s.answeredCount + 1,
             topicStats: {
               ...s.topicStats,
               [topic]: { seen: stat.seen + 1, correct: stat.correct + (correct ? 1 : 0) },
             },
-            wrongQuestions: [...wrong].slice(-400),
+            wrongQuestions: [...wrong].slice(-500),
+            srs: bumpSrs(s.srs, nr, correct),
           }
         }),
 
@@ -120,6 +180,11 @@ export const useProgress = create<ProgressState>()(
         bookmarks: s.bookmarks,
         answeredCount: s.answeredCount,
         practicePos: s.practicePos,
+        srs: s.srs,
+        streakDays: s.streakDays,
+        bestStreak: s.bestStreak,
+        lastActiveDay: s.lastActiveDay,
+        activeDays: s.activeDays,
       }),
     },
   ),

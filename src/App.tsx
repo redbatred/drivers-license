@@ -26,6 +26,8 @@ export default function App() {
         <Route path="/teste/kuiz" element={<Quiz />} />
         <Route path="/teste/kuiz/:topic" element={<Quiz />} />
         <Route path="/teste/gabimet" element={<Quiz />} />
+        <Route path="/teste/rishikim" element={<Quiz />} />
+        <Route path="/teste/ruajtura" element={<Quiz />} />
         <Route path="/teste/praktiko" element={<Practice />} />
         <Route path="/teste/praktiko/:topic" element={<Practice />} />
         <Route path="/provim" element={<Exam />} />

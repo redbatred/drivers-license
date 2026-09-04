@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Timer, Check, X, RotateCcw, Home } from 'lucide-react'
 import { QuestionView } from '../components/QuestionView'
+import { CountUp } from '../components/CountUp'
 import { buildExam, type Question } from '../lib/questions'
 import { useProgress, type ExamResult } from '../lib/store'
+import { TOPICS } from '../data/topics'
 
 const DURATION = 40 * 60 // seconds
 const MAX_WRONG = 4
@@ -13,6 +15,17 @@ const fmt = (s: number) => {
   const m = Math.floor(Math.max(0, s) / 60)
   const sec = Math.max(0, s) % 60
   return `${m}:${String(sec).padStart(2, '0')}`
+}
+
+function computeBreakdown(questions: Question[], answers: Record<number, boolean>) {
+  const bd: Record<string, { correct: number; total: number }> = {}
+  for (const q of questions) {
+    const b = bd[q.topic] ?? { correct: 0, total: 0 }
+    b.total++
+    if (answers[q.nr] === q.answer) b.correct++
+    bd[q.topic] = b
+  }
+  return bd
 }
 
 export function Exam() {
@@ -55,6 +68,7 @@ export function Exam() {
       total: questions.length,
       passed: questions.length - correctCount <= MAX_WRONG,
       durationSec: Math.min(DURATION, Math.max(0, DURATION - remaining)),
+      themeBreakdown: computeBreakdown(questions, answers),
     }
     addExam(result)
     questions.forEach((q) => {
@@ -82,6 +96,7 @@ export function Exam() {
     const finalWrong = questions.length - correctCount
     const finalPass = finalWrong <= MAX_WRONG
     const review = showAll ? questions : questions.filter((x) => answers[x.nr] !== x.answer)
+    const bd = computeBreakdown(questions, answers)
     return (
       <div className="wrap">
         <motion.div
@@ -89,7 +104,14 @@ export function Exam() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <span className="er-badge">{finalPass ? <Check size={26} /> : <X size={26} />}</span>
+          <motion.span
+            className="er-badge"
+            initial={{ scale: 0, rotate: -20 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.15 }}
+          >
+            {finalPass ? <Check size={26} strokeWidth={2.5} /> : <X size={26} strokeWidth={2.5} />}
+          </motion.span>
           <h1>{finalPass ? 'Kaluar' : 'Nuk kaluar'}</h1>
           <p className="er-sub">
             {finalPass
@@ -98,11 +120,15 @@ export function Exam() {
           </p>
           <div className="er-stats">
             <div>
-              <b className="nums good">{correctCount}</b>
+              <b className="nums good">
+                <CountUp value={correctCount} />
+              </b>
               <span>saktë</span>
             </div>
             <div>
-              <b className="nums bad">{finalWrong}</b>
+              <b className="nums bad">
+                <CountUp value={finalWrong} />
+              </b>
               <span>gabim</span>
             </div>
             <div>
@@ -119,6 +145,32 @@ export function Exam() {
             </Link>
           </div>
         </motion.div>
+
+        <section className="er-breakdown">
+          <h2>Ku i humbe pikët</h2>
+          <div className="topic-bars">
+            {TOPICS.filter((t) => bd[t.id]).map((t) => {
+              const b = bd[t.id]
+              const pct = Math.round((b.correct / b.total) * 100)
+              return (
+                <div key={t.id} className="tbar">
+                  <div className="tbar-top">
+                    <span>{t.title}</span>
+                    <span className="nums">
+                      {b.correct}/{b.total}
+                    </span>
+                  </div>
+                  <div className="tbar-track">
+                    <span
+                      className={pct >= 80 ? 'hi' : pct >= 50 ? 'mid' : 'lo'}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
 
         <div className="review-head">
           <h2>Shqyrto përgjigjet</h2>
