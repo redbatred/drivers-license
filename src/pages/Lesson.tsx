@@ -1,6 +1,7 @@
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { ArrowLeft, Check, Lightbulb, Info, ArrowRight } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
+import { RoadDiagram } from '../components/RoadDiagram'
 import { LESSON_BY_ID, LESSONS } from '../data/lessons'
 import { TOPIC_BY_ID } from '../data/topics'
 import { useProgress } from '../lib/store'
@@ -53,6 +54,7 @@ export function Lesson() {
                   <li key={j}>{it}</li>
                 ))}
               </ul>
+              {s.diagram && <RoadDiagram scenario={s.diagram} />}
               {s.truk && (
                 <div className="truk-callout">
                   <Lightbulb size={17} strokeWidth={1.8} />

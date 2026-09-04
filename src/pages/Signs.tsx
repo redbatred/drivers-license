@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
-import { Search, Layers, Check } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Search, Layers, Check, X } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { SignImage } from '../components/SignImage'
 import { Flashcards } from '../components/Flashcards'
-import { SIGNS, SIGN_CATEGORIES, type SignCat } from '../data/signs'
+import { SIGNS, SIGN_CATEGORIES, type SignCat, type Sign } from '../data/signs'
 import { useProgress } from '../lib/store'
 
 type Filter = 'all' | SignCat
@@ -13,8 +13,10 @@ export function Signs() {
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [cards, setCards] = useState(false)
+  const [detail, setDetail] = useState<Sign | null>(null)
   const learned = useProgress((s) => s.learnedSigns)
   const toggleSign = useProgress((s) => s.toggleSign)
+  const detailCat = detail ? SIGN_CATEGORIES.find((c) => c.id === detail.cat) : null
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -95,7 +97,7 @@ export function Signs() {
               key={s.id}
               layout
               type="button"
-              onClick={() => toggleSign(s.id)}
+              onClick={() => setDetail(s)}
               className={'sign-card' + (isLearned ? ' learned' : '')}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -131,6 +133,50 @@ export function Signs() {
         </a>
         , në Public Domain dhe CC BY-SA. Faleminderit autorëve përkatës.
       </p>
+
+      <AnimatePresence>
+        {detail && (
+          <motion.div
+            className="modal-backdrop"
+            onClick={() => setDetail(null)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="sign-modal card"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ scale: 0.94, opacity: 0, y: 10 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+            >
+              <button className="modal-close" onClick={() => setDetail(null)} aria-label="Mbyll">
+                <X size={18} />
+              </button>
+              <div className="sign-modal-img">
+                <SignImage sign={detail} />
+              </div>
+              {detailCat && <span className="eyebrow">{detailCat.label}</span>}
+              <h2>{detail.name}</h2>
+              <p className="sign-modal-meaning">{detail.meaning}</p>
+              {detailCat && <p className="sign-modal-note">{detailCat.shape}. {detailCat.note}</p>}
+              <button
+                className={'btn ' + (learned.includes(detail.id) ? 'btn-ghost' : 'btn-primary')}
+                onClick={() => toggleSign(detail.id)}
+              >
+                {learned.includes(detail.id) ? (
+                  <>
+                    <Check size={16} /> E mësuar
+                  </>
+                ) : (
+                  'Shëno si të mësuar'
+                )}
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

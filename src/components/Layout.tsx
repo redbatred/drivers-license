@@ -1,5 +1,7 @@
+import { Suspense } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { PageLoader } from './PageLoader'
 import {
   House,
   GraduationCap,
@@ -7,6 +9,7 @@ import {
   Lightbulb,
   ClipboardList,
   LineChart,
+  Search as SearchIcon,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
@@ -68,7 +71,12 @@ export function Layout() {
               </NavLink>
             ))}
           </nav>
-          <ThemeToggle />
+          <div className="topbar-actions">
+            <NavLink to="/kerko" className="icon-btn" aria-label="Kërko">
+              <SearchIcon size={18} strokeWidth={1.9} />
+            </NavLink>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -79,7 +87,9 @@ export function Layout() {
         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         className="page"
       >
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </motion.main>
 
       <nav className="tabbar" aria-label="Menuja kryesore">

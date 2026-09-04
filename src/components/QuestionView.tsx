@@ -1,4 +1,4 @@
-import { Check, X, Bookmark } from 'lucide-react'
+import { Check, X, Bookmark, Volume2 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import type { Question } from '../lib/questions'
 import { FigureImage } from './FigureImage'
@@ -27,6 +27,21 @@ export function QuestionView({
   const explanation = explanations[String(q.nr)]
   const topic = TOPIC_BY_ID[q.topic]
 
+  const speak = () => {
+    if (!('speechSynthesis' in window)) return
+    const synth = window.speechSynthesis
+    if (synth.speaking) {
+      synth.cancel()
+      return
+    }
+    const parts = [q.text]
+    if (reveal && explanation) parts.push(explanation)
+    const u = new SpeechSynthesisUtterance(parts.join('. '))
+    u.lang = 'sq-AL'
+    u.rate = 0.98
+    synth.speak(u)
+  }
+
   const cls = (value: boolean) => {
     let c = 'ans'
     if (reveal) {
@@ -42,16 +57,21 @@ export function QuestionView({
     <div className="qview">
       <div className="qview-top">
         {topic && <span className="qview-topic">{topic.short}</span>}
-        {onToggleBookmark && (
-          <button
-            type="button"
-            className={'bookmark' + (bookmarked ? ' on' : '')}
-            onClick={onToggleBookmark}
-            aria-label={bookmarked ? 'Hiq nga të ruajturat' : 'Ruaje pyetjen'}
-          >
-            <Bookmark size={15} strokeWidth={1.9} fill={bookmarked ? 'currentColor' : 'none'} />
+        <div className="qview-actions">
+          <button type="button" className="q-icon-btn" onClick={speak} aria-label="Dëgjo pyetjen">
+            <Volume2 size={16} strokeWidth={1.9} />
           </button>
-        )}
+          {onToggleBookmark && (
+            <button
+              type="button"
+              className={'q-icon-btn bookmark' + (bookmarked ? ' on' : '')}
+              onClick={onToggleBookmark}
+              aria-label={bookmarked ? 'Hiq nga të ruajturat' : 'Ruaje pyetjen'}
+            >
+              <Bookmark size={15} strokeWidth={1.9} fill={bookmarked ? 'currentColor' : 'none'} />
+            </button>
+          )}
+        </div>
       </div>
 
       {q.figure != null && (

@@ -47,8 +47,12 @@ interface ProgressState {
   bestStreak: number
   lastActiveDay: string
   activeDays: string[]
+  dailyGoal: number
+  dailyDate: string
+  dailyCount: number
 
   setTheme: (t: Theme) => void
+  setDailyGoal: (n: number) => void
   setPracticePos: (scope: string, index: number) => void
   toggleSign: (id: string) => void
   markLesson: (id: string) => void
@@ -73,6 +77,9 @@ const empty = {
   bestStreak: 0,
   lastActiveDay: '',
   activeDays: [] as string[],
+  dailyGoal: 20,
+  dailyDate: '',
+  dailyCount: 0,
 }
 
 /** Advance the daily streak / active-day log when a study action happens. */
@@ -120,6 +127,8 @@ export const useProgress = create<ProgressState>()(
         set({ theme: t })
       },
 
+      setDailyGoal: (n) => set({ dailyGoal: Math.max(5, Math.min(100, Math.round(n))) }),
+
       setPracticePos: (scope, index) =>
         set((s) => ({ practicePos: { ...s.practicePos, [scope]: index } })),
 
@@ -144,8 +153,11 @@ export const useProgress = create<ProgressState>()(
           const wrong = new Set(s.wrongQuestions)
           if (correct) wrong.delete(nr)
           else wrong.add(nr)
+          const today = localDay()
           return {
             ...bumpStreak(s),
+            dailyDate: today,
+            dailyCount: s.dailyDate === today ? s.dailyCount + 1 : 1,
             answeredCount: s.answeredCount + 1,
             topicStats: {
               ...s.topicStats,
@@ -185,6 +197,9 @@ export const useProgress = create<ProgressState>()(
         bestStreak: s.bestStreak,
         lastActiveDay: s.lastActiveDay,
         activeDays: s.activeDays,
+        dailyGoal: s.dailyGoal,
+        dailyDate: s.dailyDate,
+        dailyCount: s.dailyCount,
       }),
     },
   ),

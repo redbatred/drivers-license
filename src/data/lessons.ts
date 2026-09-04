@@ -11,6 +11,7 @@ export interface LessonSection {
   heading?: string
   items: string[]
   truk?: string
+  diagram?: string
 }
 
 export interface Lesson {
@@ -147,6 +148,7 @@ export const LESSONS: Lesson[] = [
           'Polici i trafikut ka fjalën e fundit dhe mbizotëron mbi sinjalet e semaforin.',
         ],
         truk: 'Pa sinjale, djathtas ka të drejtë.',
+        diagram: 'kryqezim',
       },
       {
         heading: 'Rrethrrotullimi',
@@ -154,6 +156,7 @@ export const LESSONS: Lesson[] = [
           'Përparësi ka mjeti që tashmë është brenda unazës.',
           'Hyr vetëm kur je i sigurt se nuk pengon mjetet që qarkullojnë.',
         ],
+        diagram: 'rrethrrotullim',
       },
       {
         heading: 'Raste të veçanta',
@@ -162,6 +165,7 @@ export const LESSONS: Lesson[] = [
           'Te STOP ndalon plotësisht; te "Jep përparësi" ngadalëson dhe kalon vetëm nëse është e lirë.',
           'Këmbësorët në vendkalim kanë përparësi.',
         ],
+        diagram: 'jep-perparesi',
       },
     ],
   },

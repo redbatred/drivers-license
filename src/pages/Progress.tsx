@@ -5,6 +5,8 @@ import { useProgress, localDay, type ExamResult } from '../lib/store'
 import { TOPICS } from '../data/topics'
 import { LESSONS } from '../data/lessons'
 import { SIGNS } from '../data/signs'
+import { ACHIEVEMENTS } from '../lib/achievements'
+import { AchIcon } from '../components/AchIcon'
 
 function Ring({ pct }: { pct: number }) {
   const r = 42
@@ -122,7 +124,11 @@ export function Progress() {
     streakDays,
     bestStreak,
     activeDays,
+    answeredCount,
   } = useProgress()
+
+  const achState = { answeredCount, examHistory, bestStreak, learnedSigns, readLessons }
+  const earnedAch = ACHIEVEMENTS.filter((a) => a.done(achState)).length
 
   const totalSeen = Object.values(topicStats).reduce((a, t) => a + t.seen, 0)
   const totalCorrect = Object.values(topicStats).reduce((a, t) => a + t.correct, 0)
@@ -262,6 +268,30 @@ export function Progress() {
               </div>
             </section>
           )}
+
+          <section className="prog-section">
+            <div className="ach-head">
+              <h2>Arritjet</h2>
+              <span className="ach-count nums">
+                {earnedAch}/{ACHIEVEMENTS.length}
+              </span>
+            </div>
+            <div className="ach-grid">
+              {ACHIEVEMENTS.map((a) => {
+                const done = a.done(achState)
+                return (
+                  <div key={a.id} className={'ach' + (done ? ' earned' : '')}>
+                    <AchIcon name={a.icon} size={22} strokeWidth={1.7} />
+                    <div className="ach-body">
+                      <h3>{a.title}</h3>
+                      <p>{a.desc}</p>
+                    </div>
+                    {done && <Check size={16} strokeWidth={2.6} className="ach-check" />}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
 
           <button
             className="reset-btn"

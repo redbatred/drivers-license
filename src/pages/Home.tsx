@@ -12,7 +12,7 @@ import { Reveal, stagger, item } from '../components/Reveal'
 import { Gauge } from '../components/Gauge'
 import { useProgress } from '../lib/store'
 import { computeReadiness } from '../lib/readiness'
-import { dueForReview } from '../lib/store'
+import { dueForReview, localDay } from '../lib/store'
 import { TRUKET } from '../data/truket'
 
 const sections = [
@@ -31,6 +31,8 @@ export function Home() {
   const accuracy = seen ? Math.round((correct / seen) * 100) : 0
   const passed = s.examHistory.filter((e) => e.passed).length
   const due = dueForReview(s.srs, s.wrongQuestions)
+  const todayDone = s.dailyDate === localDay() ? s.dailyCount : 0
+  const goalPct = Math.min(100, Math.round((todayDone / s.dailyGoal) * 100))
 
   const target =
     due.length > 0
@@ -60,6 +62,18 @@ export function Home() {
               ) : (
                 <span>Fillo serinë tënde sot</span>
               )}
+            </div>
+            <div className="dash-daily">
+              <div className="dash-daily-top">
+                <span>Objektivi i sotëm</span>
+                <span className="nums">
+                  {todayDone}/{s.dailyGoal}
+                  {todayDone >= s.dailyGoal ? ' ✓' : ''}
+                </span>
+              </div>
+              <div className="daily-bar">
+                <span style={{ width: `${goalPct}%` }} />
+              </div>
             </div>
             <div className="dash-actions">
               <Link to={target.to} className="btn btn-primary">
