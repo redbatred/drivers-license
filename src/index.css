@@ -316,6 +316,10 @@ button {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  /* Safety net: nothing can ever push the layout (or the fixed nav) sideways.
+     `clip` (not hidden) does not create a scroll container, so the sticky
+     top bar keeps working. */
+  overflow-x: clip;
 }
 
 .topbar {
@@ -1095,8 +1099,14 @@ button {
 /* ================================================================== */
 .signs-toolbar {
   display: flex;
+  flex-direction: column;
   gap: 0.75rem;
   margin-bottom: 1rem;
+}
+@media (min-width: 520px) {
+  .signs-toolbar {
+    flex-direction: row;
+  }
 }
 .search {
   flex: 1;
