@@ -62,6 +62,12 @@ export function Layout() {
     document.documentElement.dataset.motion = motionOn ? '' : 'off'
   }, [motionOn])
 
+  // Every route change should start at the top, not wherever the last page was
+  // scrolled. Jump instantly (html has scroll-behavior: smooth for in-page links).
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  }, [pathname])
+
   return (
     <MotionConfig reducedMotion={motionOn ? 'never' : 'always'}>
       <div className="app-shell">
