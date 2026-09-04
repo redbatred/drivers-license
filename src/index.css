@@ -690,7 +690,7 @@ button {
 }
 .dash-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
   border-top: 1px solid var(--line);
   padding-top: 1rem;
@@ -1144,7 +1144,7 @@ button {
 }
 .signs-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 .sign-card {
@@ -1200,12 +1200,12 @@ button {
 
 @media (min-width: 620px) {
   .signs-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (min-width: 900px) {
   .signs-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1518,7 +1518,7 @@ button {
 }
 .topic-quiz-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 .topic-quiz-card {
@@ -1556,7 +1556,7 @@ button {
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   }
   .topic-quiz-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2174,7 +2174,7 @@ button {
 }
 .prog-tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 .prog-tile {
