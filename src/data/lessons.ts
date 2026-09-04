@@ -59,7 +59,18 @@ export const LESSONS: Lesson[] = [
           'Të dyja provimet lejojnë deri në 5 tentativa, me të paktën 5 ditë ndërmjet tyre.',
         ],
       },
+      {
+        heading: 'Ditën e provimit',
+        items: [
+          'Merr me vete një dokument identifikimi të vlefshëm.',
+          'Sigurohu që certifikata mjekësore të jetë brenda afatit.',
+          'Paraqitu në kohë në drejtorinë rajonale të DPSHTRR ku je regjistruar.',
+          'Provimi është në kompjuter; lexo me qetësi çdo pohim para se të përgjigjesh.',
+        ],
+      },
     ],
+    note:
+      'Informacioni zyrtar dhe simulatori gjenden te DPSHTRR: lejedrejtimi.dpshtrr.al. Rregullat dhe tarifat mund të përditësohen, ndaj verifikoji atje.',
   },
   {
     id: 'sinjalet-hyrje',
@@ -127,6 +138,15 @@ export const LESSONS: Lesson[] = [
           'Në 3 vitet e para si drejtues ke kufizime shtesë të shpejtësisë dhe të fuqisë së mjetit.',
           'Në shi, borë ose dukshmëri të dobët ul shpejtësinë përtej kufirit të treguar.',
         ],
+      },
+      {
+        heading: '130 është për autoveturën',
+        items: [
+          'Kufiri 130 km/h në autostradë vlen për autoveturat e kategorisë B.',
+          'Vlera 110 km/h nuk është kufiri i autoveturave; mjetet e rënda, autobusët dhe mjetet me rimorkio kanë kufij të tyre më të ulët.',
+          'Një sinjal i vendosur në rrugë e zëvendëson gjithmonë kufirin e përgjithshëm.',
+        ],
+        truk: 'Autovetura në autostradë: 130, jo 110.',
       },
     ],
     note:

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Trash2, Check, X, Flame } from 'lucide-react'
+import { Trash2, Check, X, Flame, Settings as SettingsIcon, Target, Share2 } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { useProgress, localDay, type ExamResult } from '../lib/store'
 import { TOPICS } from '../data/topics'
@@ -130,6 +130,14 @@ export function Progress() {
   const achState = { answeredCount, examHistory, bestStreak, learnedSigns, readLessons }
   const earnedAch = ACHIEVEMENTS.filter((a) => a.done(achState)).length
 
+  let weakest: { id: string; title: string; pct: number } | null = null
+  for (const t of TOPICS) {
+    const st = topicStats[t.id]
+    if (!st || st.seen < 3) continue
+    const pct = Math.round((st.correct / st.seen) * 100)
+    if (!weakest || pct < weakest.pct) weakest = { id: t.id, title: t.title, pct }
+  }
+
   const totalSeen = Object.values(topicStats).reduce((a, t) => a + t.seen, 0)
   const totalCorrect = Object.values(topicStats).reduce((a, t) => a + t.correct, 0)
   const overall = totalSeen ? Math.round((totalCorrect / totalSeen) * 100) : 0
@@ -137,16 +145,40 @@ export function Progress() {
 
   const empty = totalSeen === 0 && examHistory.length === 0 && learnedSigns.length === 0
 
+  const share = async () => {
+    const text = `Po përgatitem për provimin e teorisë: ${overall}% saktësi, ${passedExams} provime të kaluara, ${streakDays} ditë rresht. 🚗`
+    const url = typeof location !== 'undefined' ? location.origin : ''
+    try {
+      if (navigator.share) await navigator.share({ title: 'Teoria', text, url })
+      else {
+        await navigator.clipboard.writeText(`${text} ${url}`)
+        alert('U kopjua në kujtesë.')
+      }
+    } catch {
+      /* dismissed */
+    }
+  }
+
   return (
     <div className="wrap">
       <Reveal>
-        <header className="page-head">
-          <p className="eyebrow">Progresi</p>
-          <h1>Ecuria jote</h1>
-          <p className="lede">
-            Ndiq sa ke mësuar, si po ecën nëpër tema dhe rezultatet e provimeve.
-          </p>
-        </header>
+        <div className="prog-head-row">
+          <header className="page-head">
+            <p className="eyebrow">Progresi</p>
+            <h1>Ecuria jote</h1>
+            <p className="lede">
+              Ndiq sa ke mësuar, si po ecën nëpër tema dhe rezultatet e provimeve.
+            </p>
+          </header>
+          <div className="prog-head-actions">
+            <button className="icon-btn" onClick={share} aria-label="Ndaje progresin">
+              <Share2 size={18} strokeWidth={1.9} />
+            </button>
+            <Link to="/cilesimet" className="icon-btn" aria-label="Cilësimet">
+              <SettingsIcon size={18} strokeWidth={1.9} />
+            </Link>
+          </div>
+        </div>
       </Reveal>
 
       {empty ? (
@@ -246,6 +278,14 @@ export function Progress() {
           {totalSeen > 0 && (
             <section className="prog-section">
               <h2>Saktësia sipas temës</h2>
+              {weakest && weakest.pct < 100 && (
+                <Link to={`/teste/kuiz/${weakest.id}`} className="weak-cta">
+                  <Target size={17} strokeWidth={1.8} />
+                  <span>
+                    Ushtro temën më të dobët: <b>{weakest.title}</b> ({weakest.pct}%)
+                  </span>
+                </Link>
+              )}
               <div className="topic-bars">
                 {TOPICS.map((t) => {
                   const st = topicStats[t.id]

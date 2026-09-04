@@ -4,6 +4,7 @@ import type { Question } from '../lib/questions'
 import { FigureImage } from './FigureImage'
 import { TOPIC_BY_ID } from '../data/topics'
 import { useExplanations } from '../lib/useExplanations'
+import { useProgress } from '../lib/store'
 
 interface Props {
   q: Question
@@ -26,6 +27,7 @@ export function QuestionView({
   const explanations = useExplanations()
   const explanation = explanations[String(q.nr)]
   const topic = TOPIC_BY_ID[q.topic]
+  const ttsOn = useProgress((s) => s.ttsOn)
 
   const speak = () => {
     if (!('speechSynthesis' in window)) return
@@ -40,6 +42,17 @@ export function QuestionView({
     u.lang = 'sq-AL'
     u.rate = 0.98
     synth.speak(u)
+  }
+
+  const choose = (v: boolean) => {
+    if (!reveal && typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(15)
+      } catch {
+        /* ignore */
+      }
+    }
+    onChoose(v)
   }
 
   const cls = (value: boolean) => {
@@ -58,9 +71,11 @@ export function QuestionView({
       <div className="qview-top">
         {topic && <span className="qview-topic">{topic.short}</span>}
         <div className="qview-actions">
-          <button type="button" className="q-icon-btn" onClick={speak} aria-label="Dëgjo pyetjen">
-            <Volume2 size={16} strokeWidth={1.9} />
-          </button>
+          {ttsOn && (
+            <button type="button" className="q-icon-btn" onClick={speak} aria-label="Dëgjo pyetjen">
+              <Volume2 size={16} strokeWidth={1.9} />
+            </button>
+          )}
           {onToggleBookmark && (
             <button
               type="button"
@@ -83,11 +98,11 @@ export function QuestionView({
       <p className="statement">{q.text}</p>
 
       <div className="answers">
-        <button type="button" className={cls(true)} onClick={() => onChoose(true)} disabled={reveal}>
+        <button type="button" className={cls(true)} onClick={() => choose(true)} disabled={reveal}>
           <Check size={19} strokeWidth={2} />
           Saktë
         </button>
-        <button type="button" className={cls(false)} onClick={() => onChoose(false)} disabled={reveal}>
+        <button type="button" className={cls(false)} onClick={() => choose(false)} disabled={reveal}>
           <X size={19} strokeWidth={2} />
           Gabim
         </button>

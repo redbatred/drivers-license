@@ -1,7 +1,10 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, MotionConfig } from 'framer-motion'
 import { PageLoader } from './PageLoader'
+import { Onboarding } from './Onboarding'
+import { AchievementToast } from './AchievementToast'
+import { useProgress } from '../lib/store'
 import {
   House,
   GraduationCap,
@@ -53,9 +56,15 @@ function Brand() {
 
 export function Layout() {
   const { pathname } = useLocation()
+  const motionOn = useProgress((s) => s.motionOn)
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = motionOn ? '' : 'off'
+  }, [motionOn])
 
   return (
-    <div className="app-shell">
+    <MotionConfig reducedMotion={motionOn ? 'never' : 'always'}>
+      <div className="app-shell">
       <header className="topbar">
         <div className="wrap topbar-inner">
           <Brand />
@@ -108,6 +117,10 @@ export function Layout() {
           )
         })}
       </nav>
-    </div>
+
+      <Onboarding />
+      <AchievementToast />
+      </div>
+    </MotionConfig>
   )
 }

@@ -50,9 +50,17 @@ interface ProgressState {
   dailyGoal: number
   dailyDate: string
   dailyCount: number
+  onboarded: boolean
+  motionOn: boolean
+  ttsOn: boolean
+  seenAchievements: string[]
 
   setTheme: (t: Theme) => void
   setDailyGoal: (n: number) => void
+  setOnboarded: (v: boolean) => void
+  setMotion: (v: boolean) => void
+  setTts: (v: boolean) => void
+  markAchievementsSeen: (ids: string[]) => void
   setPracticePos: (scope: string, index: number) => void
   toggleSign: (id: string) => void
   markLesson: (id: string) => void
@@ -80,6 +88,10 @@ const empty = {
   dailyGoal: 20,
   dailyDate: '',
   dailyCount: 0,
+  onboarded: false,
+  motionOn: true,
+  ttsOn: true,
+  seenAchievements: [] as string[],
 }
 
 /** Advance the daily streak / active-day log when a study action happens. */
@@ -128,6 +140,12 @@ export const useProgress = create<ProgressState>()(
       },
 
       setDailyGoal: (n) => set({ dailyGoal: Math.max(5, Math.min(100, Math.round(n))) }),
+
+      setOnboarded: (v) => set({ onboarded: v }),
+      setMotion: (v) => set({ motionOn: v }),
+      setTts: (v) => set({ ttsOn: v }),
+      markAchievementsSeen: (ids) =>
+        set((s) => ({ seenAchievements: Array.from(new Set([...s.seenAchievements, ...ids])) })),
 
       setPracticePos: (scope, index) =>
         set((s) => ({ practicePos: { ...s.practicePos, [scope]: index } })),
@@ -178,7 +196,14 @@ export const useProgress = create<ProgressState>()(
       clearWrong: (nr) =>
         set((s) => ({ wrongQuestions: s.wrongQuestions.filter((x) => x !== nr) })),
 
-      resetProgress: () => set({ ...empty }),
+      resetProgress: () =>
+        set((s) => ({
+          ...empty,
+          onboarded: s.onboarded,
+          motionOn: s.motionOn,
+          ttsOn: s.ttsOn,
+          dailyGoal: s.dailyGoal,
+        })),
     }),
     {
       name: 'autoshkolla-progress',
@@ -200,6 +225,10 @@ export const useProgress = create<ProgressState>()(
         dailyGoal: s.dailyGoal,
         dailyDate: s.dailyDate,
         dailyCount: s.dailyCount,
+        onboarded: s.onboarded,
+        motionOn: s.motionOn,
+        ttsOn: s.ttsOn,
+        seenAchievements: s.seenAchievements,
       }),
     },
   ),

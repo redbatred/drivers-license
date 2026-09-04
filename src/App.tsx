@@ -16,6 +16,8 @@ const Exam = lazy(() => import('./pages/Exam').then((m) => ({ default: m.Exam })
 const Progress = lazy(() => import('./pages/Progress').then((m) => ({ default: m.Progress })))
 const Dashboard = lazy(() => import('./pages/Dashboard').then((m) => ({ default: m.Dashboard })))
 const Search = lazy(() => import('./pages/Search').then((m) => ({ default: m.Search })))
+const Settings = lazy(() => import('./pages/Settings').then((m) => ({ default: m.Settings })))
+const Glossary = lazy(() => import('./pages/Glossary').then((m) => ({ default: m.Glossary })))
 
 export default function App() {
   return (
@@ -28,6 +30,8 @@ export default function App() {
         <Route path="/sinjalet" element={<Signs />} />
         <Route path="/truket" element={<Tricks />} />
         <Route path="/kerko" element={<Search />} />
+        <Route path="/cilesimet" element={<Settings />} />
+        <Route path="/fjalori" element={<Glossary />} />
         <Route path="/teste" element={<Tests />} />
         <Route path="/teste/kuiz" element={<Quiz />} />
         <Route path="/teste/kuiz/:topic" element={<Quiz />} />

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
@@ -64,22 +64,8 @@ export function Quiz() {
     setFinished(false)
   }
 
-  if (questions.length === 0) {
-    return (
-      <div className="wrap">
-        <QuizHeader title={title} />
-        <div className="empty-state card">
-          <p>{emptyMsg}</p>
-          <Link to="/teste" className="btn btn-primary">
-            Kthehu te testet
-          </Link>
-        </div>
-      </div>
-    )
-  }
-
   const choose = (v: boolean) => {
-    if (chosen !== null) return
+    if (chosen !== null || !q) return
     const correct = v === q.answer
     setChosen(v)
     setResults((r) => [...r, correct])
@@ -93,6 +79,43 @@ export function Quiz() {
     } else {
       setFinished(true)
     }
+  }
+
+  // Keyboard shortcuts (desktop): S/1 = Saktë, G/2 = Gabim, Enter/→ = vazhdo.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (finished || !q || e.target instanceof HTMLInputElement) return
+      const k = e.key.toLowerCase()
+      if (chosen === null) {
+        if (k === 's' || k === '1') {
+          e.preventDefault()
+          choose(true)
+        } else if (k === 'g' || k === '2') {
+          e.preventDefault()
+          choose(false)
+        }
+      } else if (k === 'enter' || k === ' ' || k === 'arrowright') {
+        e.preventDefault()
+        next()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosen, i, finished, questions])
+
+  if (questions.length === 0) {
+    return (
+      <div className="wrap">
+        <QuizHeader title={title} />
+        <div className="empty-state card">
+          <p>{emptyMsg}</p>
+          <Link to="/teste" className="btn btn-primary">
+            Kthehu te testet
+          </Link>
+        </div>
+      </div>
+    )
   }
 
   if (finished) {

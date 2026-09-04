@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, Layers, Check, X } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
@@ -17,6 +17,16 @@ export function Signs() {
   const learned = useProgress((s) => s.learnedSigns)
   const toggleSign = useProgress((s) => s.toggleSign)
   const detailCat = detail ? SIGN_CATEGORIES.find((c) => c.id === detail.cat) : null
+
+  // Close the sign modal with Escape.
+  useEffect(() => {
+    if (!detail) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetail(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [detail])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -145,6 +155,9 @@ export function Signs() {
           >
             <motion.div
               className="sign-modal card"
+              role="dialog"
+              aria-modal="true"
+              aria-label={detail.name}
               onClick={(e) => e.stopPropagation()}
               initial={{ scale: 0.94, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}

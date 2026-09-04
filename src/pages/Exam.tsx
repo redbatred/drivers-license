@@ -6,7 +6,7 @@ import { QuestionView } from '../components/QuestionView'
 import { CountUp } from '../components/CountUp'
 import { buildExam, type Question } from '../lib/questions'
 import { useProgress, type ExamResult } from '../lib/store'
-import { TOPICS } from '../data/topics'
+import { TOPICS, TOPIC_BY_ID } from '../data/topics'
 
 const DURATION = 40 * 60 // seconds
 const MAX_WRONG = 4
@@ -41,6 +41,7 @@ export function Exam() {
   const [remaining, setRemaining] = useState(DURATION)
   const [submitted, setSubmitted] = useState(false)
   const [showAll, setShowAll] = useState(false)
+  const [themeFilter, setThemeFilter] = useState<string>('all')
   const recorded = useRef(false)
 
   // Countdown
@@ -91,12 +92,41 @@ export function Exam() {
   const q = questions[i]
   const answeredCount = Object.keys(answers).length
 
+  // Keyboard shortcuts (desktop): S/1 = Saktë, G/2 = Gabim, ←/→ lëviz.
+  useEffect(() => {
+    if (submitted || !q) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return
+      const k = e.key.toLowerCase()
+      if (k === 's' || k === '1') {
+        e.preventDefault()
+        setAnswers((a) => ({ ...a, [q.nr]: true }))
+      } else if (k === 'g' || k === '2') {
+        e.preventDefault()
+        setAnswers((a) => ({ ...a, [q.nr]: false }))
+      } else if (k === 'arrowright') {
+        e.preventDefault()
+        setI((x) => Math.min(questions.length - 1, x + 1))
+      } else if (k === 'arrowleft') {
+        e.preventDefault()
+        setI((x) => Math.max(0, x - 1))
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [q, submitted, questions.length])
+
   // ---------------------------------------------------------------- results
   if (submitted) {
     const finalWrong = questions.length - correctCount
     const finalPass = finalWrong <= MAX_WRONG
-    const review = showAll ? questions : questions.filter((x) => answers[x.nr] !== x.answer)
+    const review = questions.filter(
+      (x) =>
+        (showAll || answers[x.nr] !== x.answer) &&
+        (themeFilter === 'all' || x.topic === themeFilter),
+    )
     const bd = computeBreakdown(questions, answers)
+    const examThemes = Array.from(new Set(questions.map((x) => x.topic)))
     return (
       <div className="wrap">
         <motion.div
@@ -177,6 +207,23 @@ export function Exam() {
           <button className="chip" onClick={() => setShowAll((v) => !v)}>
             {showAll ? 'Vetëm gabimet' : 'Të gjitha'}
           </button>
+        </div>
+        <div className="chips review-filters">
+          <button
+            className={'chip' + (themeFilter === 'all' ? ' on' : '')}
+            onClick={() => setThemeFilter('all')}
+          >
+            Të gjitha temat
+          </button>
+          {examThemes.map((tid) => (
+            <button
+              key={tid}
+              className={'chip' + (themeFilter === tid ? ' on' : '')}
+              onClick={() => setThemeFilter(tid)}
+            >
+              {TOPIC_BY_ID[tid]?.short ?? tid}
+            </button>
+          ))}
         </div>
         {review.length === 0 ? (
           <p className="empty">Nuk ke asnjë gabim. Shkëlqyeshëm.</p>
