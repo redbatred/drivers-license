@@ -807,6 +807,7 @@ button {
 }
 .sc-body {
   flex: 1;
+  min-width: 0;
 }
 .sc-body h3 {
   font-size: 1.15rem;
@@ -1099,6 +1100,7 @@ button {
 }
 .search {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1110,6 +1112,7 @@ button {
 }
 .search input {
   flex: 1;
+  min-width: 0;
   border: none;
   background: transparent;
   padding: 0.7rem 0;
@@ -1445,6 +1448,7 @@ button {
 }
 .review-hero-body {
   flex: 1;
+  min-width: 0;
 }
 .review-hero-body h3 {
   font-size: 1.1rem;
@@ -1497,6 +1501,9 @@ button {
   color: var(--ink-soft);
   flex: none;
 }
+.quick-card > div {
+  min-width: 0;
+}
 .quick-card h3 {
   font-size: 1.05rem;
 }
@@ -1534,6 +1541,7 @@ button {
 }
 .tq-title {
   flex: 1;
+  min-width: 0;
   font-weight: 600;
   font-size: 0.9rem;
   line-height: 1.2;
@@ -2232,6 +2240,7 @@ button {
   color: var(--ink-soft);
   font-size: 0.9rem;
   flex: 1;
+  min-width: 0;
 }
 .eh-date {
   color: var(--ink-faint);

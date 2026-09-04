@@ -10,7 +10,7 @@ function Ring({ pct }: { pct: number }) {
   const r = 42
   const c = 2 * Math.PI * r
   return (
-    <svg viewBox="0 0 100 100" className="ring" width="112" height="112">
+    <svg viewBox="0 0 100 100" className="ringchart" width="112" height="112">
       <circle cx="50" cy="50" r={r} fill="none" stroke="var(--line-strong)" strokeWidth="9" />
       <circle
         cx="50"
