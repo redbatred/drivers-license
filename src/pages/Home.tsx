@@ -13,7 +13,8 @@ import { Gauge } from '../components/Gauge'
 import { useProgress } from '../lib/store'
 import { computeReadiness } from '../lib/readiness'
 import { dueForReview, localDay } from '../lib/store'
-import { TRUKET } from '../data/truket'
+import { StudyRecall } from '../components/StudyRecall'
+import './StudyHome.css'
 
 const sections = [
   { to: '/meso', label: 'Mëso', icon: GraduationCap, desc: 'Teoria e ndarë në 10 tema të thjeshta.' },
@@ -37,13 +38,14 @@ export function Home() {
   const target =
     due.length > 0
       ? { to: '/teste/rishikim', label: `Rishiko ${due.length} pyetje` }
-      : { to: '/provim', label: s.examHistory.length ? 'Bëj një provim' : 'Bëj provimin e parë' }
+      : { to: '/teste/praktiko', label: s.answeredCount ? 'Vazhdo praktikën' : 'Fillo të praktikosh' }
 
   return (
-    <div className="wrap">
+    <div className="wrap study-home">
       <Reveal>
-        <p className="eyebrow">Autoshkolla · Kategoria B · Shqip</p>
-        <h1 className="dash-title">Mëso teorinë dhe kalo provimin.</h1>
+        <p className="study-kicker">Teoria, hap pas hapi</p>
+        <h1 className="dash-title">Rruga drejt sigurisë në timon.</h1>
+        <p className="study-lede">Një rregull i kuptuar. Një pyetje e zgjidhur. Çdo ditë më pranë provimit.</p>
       </Reveal>
 
       {/* Dashboard */}
@@ -63,7 +65,7 @@ export function Home() {
                 <span>Fillo serinë tënde sot</span>
               )}
             </div>
-            <div className="dash-daily">
+            <div className="dash-daily" aria-label="Objektivi ditor">
               <div className="dash-daily-top">
                 <span>Objektivi i sotëm</span>
                 <span className="nums">
@@ -71,7 +73,7 @@ export function Home() {
                   {todayDone >= s.dailyGoal ? ' ✓' : ''}
                 </span>
               </div>
-              <div className="daily-bar">
+              <div className="daily-bar" role="progressbar" aria-label="Progresi i sotëm" aria-valuenow={goalPct} aria-valuemin={0} aria-valuemax={100}>
                 <span style={{ width: `${goalPct}%` }} />
               </div>
             </div>
@@ -105,6 +107,16 @@ export function Home() {
         </div>
       </Reveal>
 
+      <section className="study-path" aria-label="Plani i studimit">
+        <div className="section-head"><h2>Si të mësosh më lehtë</h2><span>Një hap në çdo herë</span></div>
+        <ol>
+          <li><Link to="/meso"><span>1</span><div><h3>Kupto rregullin</h3><p>Zgjidh një mësim të shkurtër dhe shiko shembujt.</p><small>{s.readLessons.length} mësime të lexuara</small></div><ArrowRight size={18} /></Link></li>
+          <li><Link to="/teste/praktiko"><span>2</span><div><h3>Provoje vetë</h3><p>Përgjigju dhe zbulo arsyen pas çdo përgjigjeje.</p><small>{(s.practicePos.all ?? 0) > 0 ? `Vazhdo nga pyetja ${(s.practicePos.all ?? 0) + 1}` : 'Ushtro me ritmin tënd'}</small></div><ArrowRight size={18} /></Link></li>
+          <li><Link to="/teste/rishikim"><span>3</span><div><h3>Përforco kujtesën</h3><p>Rikthehu te pyetjet që kanë nevojë për vëmendje.</p><small>{due.length ? `${due.length} pyetje për rishikim` : 'Rishikimet shfaqen pasi të ushtrohesh'}</small></div><ArrowRight size={18} /></Link></li>
+        </ol>
+      </section>
+      <StudyRecall />
+
       {/* Section cards */}
       <motion.div className="section-grid" variants={stagger} initial="hidden" animate="show">
         {sections.map((sec) => {
@@ -124,28 +136,6 @@ export function Home() {
         })}
       </motion.div>
 
-      {/* Truket teaser */}
-      <section className="home-truket">
-        <div className="section-head">
-          <h2>Truk i shpejtë</h2>
-          <Link to="/truket" className="link-underline see-all">
-            Shihi të gjitha
-          </Link>
-        </div>
-        <div className="truk-teaser-grid">
-          {TRUKET.slice(0, 3).map((t) => (
-            <div key={t.id} className="truk-teaser">
-              <span className="eyebrow">{t.tag}</span>
-              <h4>{t.title}</h4>
-              <p>{t.tip}</p>
-            </div>
-          ))}
-        </div>
-        <p className="disclaimer">
-          Informacioni bazohet në Kodin Rrugor dhe materialet e DPSHTRR. Për vendime zyrtare,
-          verifiko gjithmonë te burimi zyrtar.
-        </p>
-      </section>
     </div>
   )
 }

@@ -96,7 +96,7 @@ export function Exam() {
   useEffect(() => {
     if (submitted || !q) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement) return
+      if (document.querySelector('[role="dialog"]') || (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) || e.ctrlKey || e.metaKey || e.altKey) return
       const k = e.key.toLowerCase()
       if (k === 's' || k === '1') {
         e.preventDefault()

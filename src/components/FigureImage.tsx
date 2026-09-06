@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { ImageOff } from 'lucide-react'
+import { ImageOff, Maximize2, X } from 'lucide-react'
+import * as Dialog from '@radix-ui/react-dialog'
+import './StudyInteraction.css'
 
 /** Shows the official exam figure if we managed to extract it, otherwise a
  *  quiet placeholder that still names the figure number. */
@@ -26,16 +28,8 @@ export function FigureImage({ figure }: { figure: number }) {
   }
 
   return (
-    <div
-      style={{
-        background: '#fff',
-        borderRadius: 'var(--radius)',
-        border: '1px solid var(--line)',
-        padding: '1rem',
-        display: 'grid',
-        placeItems: 'center',
-      }}
-    >
+    <Dialog.Root>
+    <Dialog.Trigger className="figure-preview" aria-label={`Zmadho figurën ${figure}`}>
       <img
         src={`/figures/${figure}.png`}
         alt={`Figura ${figure}`}
@@ -43,6 +37,17 @@ export function FigureImage({ figure }: { figure: number }) {
         style={{ maxHeight: 180, maxWidth: '100%', objectFit: 'contain' }}
         loading="lazy"
       />
-    </div>
+      <span><Maximize2 size={14} /> Zmadho figurën</span>
+    </Dialog.Trigger>
+    <Dialog.Portal>
+      <Dialog.Overlay className="figure-overlay" />
+      <Dialog.Content className="figure-dialog">
+        <Dialog.Title>Figura {figure}</Dialog.Title>
+        <Dialog.Description>Shiko me kujdes sinjalet, mjetet dhe drejtimet e lëvizjes.</Dialog.Description>
+        <img src={`/figures/${figure}.png`} alt={`Figura ${figure}, e zmadhuar`} />
+        <Dialog.Close className="figure-close" aria-label="Mbyll figurën"><X size={22} /></Dialog.Close>
+      </Dialog.Content>
+    </Dialog.Portal>
+    </Dialog.Root>
   )
 }

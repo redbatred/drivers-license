@@ -15,3 +15,5 @@ npm-debug.log*
 
 # Remember plugin local history (not part of the app)
 .remember/
+test-results/
+playwright-report/

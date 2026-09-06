@@ -6,10 +6,12 @@
   "description": "Mesimi dhe testet e teorise per lejen e drejtimit ne Shqiperi, kategoria B.",
   "scripts": {
     "dev": "vite",
+    "test:e2e": "playwright test",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.23",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.454.0",
     "react": "^18.3.1",
@@ -18,6 +20,7 @@
     "zustand": "^5.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

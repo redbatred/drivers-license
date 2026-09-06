@@ -84,7 +84,7 @@ export function Quiz() {
   // Keyboard shortcuts (desktop): S/1 = Saktë, G/2 = Gabim, Enter/→ = vazhdo.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (finished || !q || e.target instanceof HTMLInputElement) return
+      if (finished || !q || document.querySelector('[role="dialog"]') || (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) || e.ctrlKey || e.metaKey || e.altKey) return
       const k = e.key.toLowerCase()
       if (chosen === null) {
         if (k === 's' || k === '1') {

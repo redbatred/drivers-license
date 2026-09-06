@@ -58,6 +58,8 @@ function PracticeRunner({ scope, topic }: { scope: string; topic?: string }) {
         <h1>Praktiko: {title}</h1>
       </div>
 
+      <details className="practice-topic-picker">
+      <summary>Zgjidh temën <span>{topic && TOPIC_BY_ID[topic] ? TOPIC_BY_ID[topic].short : 'Të gjitha'}</span></summary>
       <div className="practice-scopes chips">
         <Link to="/teste/praktiko" className={'chip' + (scope === 'all' ? ' on' : '')}>
           Të gjitha
@@ -72,6 +74,7 @@ function PracticeRunner({ scope, topic }: { scope: string; topic?: string }) {
           </Link>
         ))}
       </div>
+      </details>
 
       <div className="quiz-progress">
         <span className="qp-count nums">

@@ -69,7 +69,7 @@ export function Layout() {
   }, [pathname])
 
   return (
-    <MotionConfig reducedMotion={motionOn ? 'never' : 'always'}>
+    <MotionConfig reducedMotion={motionOn ? 'user' : 'always'}>
       <div className="app-shell">
       <header className="topbar">
         <div className="wrap topbar-inner">

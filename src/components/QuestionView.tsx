@@ -1,5 +1,6 @@
 import { Check, X, Bookmark, Volume2 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect } from 'react'
 import type { Question } from '../lib/questions'
 import { FigureImage } from './FigureImage'
 import { TOPIC_BY_ID } from '../data/topics'
@@ -28,6 +29,9 @@ export function QuestionView({
   const explanation = explanations[String(q.nr)]
   const topic = TOPIC_BY_ID[q.topic]
   const ttsOn = useProgress((s) => s.ttsOn)
+  const motionOn = useProgress((s) => s.motionOn)
+  const reduceMotion = useReducedMotion() || !motionOn
+  useEffect(() => () => { window.speechSynthesis?.cancel() }, [q.nr])
 
   const speak = () => {
     if (!('speechSynthesis' in window)) return
@@ -98,21 +102,23 @@ export function QuestionView({
       <p className="statement">{q.text}</p>
 
       <div className="answers">
-        <button type="button" className={cls(true)} onClick={() => choose(true)} disabled={reveal}>
+        <motion.button whileTap={reduceMotion ? undefined : { scale: .97 }} type="button" className={cls(true)} onClick={() => choose(true)} disabled={reveal} aria-pressed={chosen === true}>
           <Check size={19} strokeWidth={2} />
           Saktë
-        </button>
-        <button type="button" className={cls(false)} onClick={() => choose(false)} disabled={reveal}>
+        </motion.button>
+        <motion.button whileTap={reduceMotion ? undefined : { scale: .97 }} type="button" className={cls(false)} onClick={() => choose(false)} disabled={reveal} aria-pressed={chosen === false}>
           <X size={19} strokeWidth={2} />
           Gabim
-        </button>
+        </motion.button>
       </div>
 
       {reveal && (
         <motion.div
-          initial={{ opacity: 0, y: 6 }}
+          initial={{ opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 6 }}
           animate={{ opacity: 1, y: 0 }}
           className="reveal-block"
+          role="status"
+          aria-live="polite"
         >
           <div className={'feedback ' + (chosen === correct ? 'ok' : 'no')}>
             {chosen === null
@@ -123,7 +129,7 @@ export function QuestionView({
           </div>
           {explanation && (
             <div className="explain">
-              <span className="explain-label">Pse</span>
+              <span className="explain-label">Kupto arsyen</span>
               <p>{explanation}</p>
             </div>
           )}
