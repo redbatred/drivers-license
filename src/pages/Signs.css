@@ -1,0 +1,376 @@
+.signs-page {
+  padding-top: 0.75rem;
+  padding-bottom: 2rem;
+}
+
+.library-header {
+  margin-bottom: 1.5rem;
+}
+
+.library-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.library-header p {
+  max-width: 40rem;
+  margin-top: 0.65rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.library-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.library-search {
+  display: flex;
+  flex: 1 1 19rem;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.library-search svg {
+  flex-shrink: 0;
+}
+
+.library-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.library-search input::placeholder {
+  color: var(--ink-soft);
+}
+
+.library-search:focus-within,
+.library-button:focus-visible,
+.library-tile:focus-visible,
+.library-close:focus-visible,
+.library-credits a:focus-visible,
+.signs-page .fc button:focus-visible,
+.signs-page .fc-done button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.library-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.library-button:hover:not(:disabled),
+.library-close:hover {
+  background: var(--surface-2);
+}
+
+.library-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.library-filter-toggle {
+  border-color: transparent;
+  background: transparent;
+}
+
+.library-filter-toggle[aria-expanded='true'] .library-chevron {
+  transform: rotate(180deg);
+}
+
+.library-filters {
+  padding-block: 0.75rem;
+}
+
+.library-filters[hidden] {
+  display: none;
+}
+
+.library-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.library-category-note {
+  margin-top: 0.85rem;
+  max-width: 65ch;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.library-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.library-count {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-selection {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.library-primary {
+  flex-shrink: 0;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.library-primary:hover:not(:disabled) {
+  border-color: var(--accent-2);
+  background: var(--accent-2);
+}
+
+.library-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.library-grid li {
+  min-width: 0;
+}
+
+.library-tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-tile:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.library-artwork {
+  width: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+}
+
+.library-tile-name {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.library-tile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+  margin-top: auto;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-learned {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--accent);
+}
+
+.library-empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 2rem;
+  color: var(--ink-soft);
+}
+
+.library-credits {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  max-width: 70ch;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.library-credits a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The Radix portal is outside .signs-page; its classes stay library-scoped. */
+.library-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgb(10 15 22 / 58%);
+  animation: library-fade-in 160ms ease-out;
+}
+
+.library-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 81;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  animation: library-dialog-in 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes library-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes library-dialog-in {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.library-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.library-detail-artwork {
+  width: min(100%, 15rem);
+  margin: 0.5rem auto 1rem;
+}
+
+.library-detail-category {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.library-detail-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.library-meaning {
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.library-detail-note {
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.library-mark {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.signs-page .fc-exit {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.signs-page .fc-done-actions {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 600px) {
+  .library-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .library-tile-name {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .library-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

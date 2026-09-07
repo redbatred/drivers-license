@@ -1,96 +1,92 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Check, ChevronRight, Clock, Gauge, Book } from 'lucide-react'
-import { TopicIcon } from '../components/TopicIcon'
-import { Reveal, stagger, item } from '../components/Reveal'
+import { ArrowRight, BookOpen, Check, ChevronRight, Gauge, Lightbulb } from 'lucide-react'
 import { TOPICS } from '../data/topics'
-import { lessonsByTopic } from '../data/lessons'
+import { LESSONS, lessonsByTopic } from '../data/lessons'
 import { countByTopic } from '../lib/questions'
 import { useProgress } from '../lib/store'
+import './Learn.css'
 
 export function Learn() {
   const counts = countByTopic()
   const readLessons = useProgress((s) => s.readLessons)
+  const readCount = LESSONS.filter((lesson) => readLessons.includes(lesson.id)).length
+  const next = LESSONS.find((lesson) => !readLessons.includes(lesson.id))
 
   return (
-    <div className="wrap">
-      <Reveal>
-        <header className="page-head">
-          <p className="eyebrow">Mëso</p>
-          <h1>Teoria, temë pas teme</h1>
-          <p className="lede">
-            Dhjetë temat zyrtare të provimit, të shpjeguara thjesht. Lexo mësimin dhe pastaj
-            provoje veten me pyetjet e asaj teme.
-          </p>
-        </header>
-      </Reveal>
+    <div className="wrap learn-library">
+      <header className="learn-library-header">
+        <p className="learn-library-kicker">Mëso</p>
+        <h1>Teoria, kapitull pas kapitulli.</h1>
+        <p>Gjej temën, lexo mësimin dhe provo pyetjet me ritmin tënd.</p>
+      </header>
 
-      <motion.div className="topic-list" variants={stagger} initial="hidden" animate="show">
-        {TOPICS.map((t) => {
-          const lessons = lessonsByTopic(t.id)
+      <section className="learn-library-progress" aria-label="Leximi yt">
+        <div className="learn-library-progress-copy">
+          <p><strong>{readCount} nga {LESSONS.length}</strong> mësime të lexuara</p>
+          <progress aria-label="Mësime të lexuara" value={readCount} max={LESSONS.length} />
+        </div>
+        {next ? (
+          <Link to={`/meso/${next.id}`} className="learn-library-resume">
+            {readCount ? 'Vazhdo leximin' : 'Fillo leximin'} <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        ) : <p className="learn-library-complete"><Check size={17} aria-hidden="true" /> Të gjitha të lexuara</p>}
+      </section>
+
+      <aside className="learn-library-tools">
+        <nav aria-label="Mjete ndihmëse">
+          <Link to="/truket"><Lightbulb size={19} aria-hidden="true" /> Truket</Link>
+          <Link to="/fjalori"><BookOpen size={19} aria-hidden="true" /> Fjalori</Link>
+          <Link to="/kroskoti"><Gauge size={19} aria-hidden="true" /> Kroskoti</Link>
+        </nav>
+        <p>Materiale plotësuese për studim. Simbolet e kroskotit mund të shfaqen edhe në simulatorin zyrtar.</p>
+      </aside>
+
+      <div className="learn-library-chapters-heading">
+        <h2>Kapitujt</h2>
+        <span>{TOPICS.length} tema · {LESSONS.length} mësime</span>
+      </div>
+      <ol className="learn-library-chapters">
+        {TOPICS.map((topic) => {
+          const lessons = lessonsByTopic(topic.id)
+          const completed = lessons.filter((lesson) => readLessons.includes(lesson.id)).length
           return (
-            <motion.section key={t.id} className="topic-block card" variants={item}>
-              <div className="topic-block-head">
-                <TopicIcon name={t.icon} size={24} strokeWidth={1.6} />
-                <div>
-                  <div className="tb-title-row">
-                    <span className="tb-nr nums">Tema {t.nr}</span>
-                    <h2>{t.title}</h2>
+            <li key={topic.id}>
+              <section className="learn-library-chapter" aria-labelledby={`kapitulli-${topic.id}`}>
+                <header className="learn-library-chapter-header">
+                  <span className="learn-library-number" aria-label={`Kapitulli ${topic.nr}`}>{String(topic.nr).padStart(2, '0')}</span>
+                  <div>
+                    <h3 id={`kapitulli-${topic.id}`}>{topic.title}</h3>
+                    <p className="learn-library-chapter-meta">{completed}/{lessons.length} të lexuara · {(counts[topic.id] ?? 0).toLocaleString('sq')} pyetje</p>
+                    <p className="learn-library-blurb">{topic.blurb}</p>
                   </div>
-                  <p className="tb-blurb">{t.blurb}</p>
+                </header>
+                <div className="learn-library-chapter-content">
+                  <ol className="learn-library-lessons">
+                    {lessons.map((lesson, index) => {
+                      const done = readLessons.includes(lesson.id)
+                      return (
+                        <li key={lesson.id}>
+                          <Link to={`/meso/${lesson.id}`} className="learn-library-lesson">
+                            <span className="learn-library-lesson-number" aria-hidden="true">{topic.nr}.{index + 1}</span>
+                            <span className="learn-library-lesson-copy">
+                              <strong>{lesson.title}</strong>
+                              <span>{lesson.minutes} min lexim{done && <span className="learn-library-read"><Check size={13} aria-hidden="true" /> E lexuar</span>}</span>
+                            </span>
+                            <ChevronRight size={18} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                  <Link to={`/teste/kuiz/${topic.id}`} className="learn-library-practice">
+                    Provo temën <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
                 </div>
-                <span className="tb-count nums">{(counts[t.id] ?? 0).toLocaleString('sq')}</span>
-              </div>
-
-              {lessons.length > 0 && (
-                <ul className="lesson-links">
-                  {lessons.map((l) => {
-                    const done = readLessons.includes(l.id)
-                    return (
-                      <li key={l.id}>
-                        <Link to={`/meso/${l.id}`} className="lesson-link">
-                          <span className={'ll-check' + (done ? ' done' : '')}>
-                            {done && <Check size={13} strokeWidth={2.5} />}
-                          </span>
-                          <span className="ll-title">{l.title}</span>
-                          <span className="ll-min nums">
-                            <Clock size={13} strokeWidth={1.8} /> {l.minutes} min
-                          </span>
-                          <ChevronRight size={17} className="ll-arrow" />
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
-              )}
-
-              <Link to={`/teste/kuiz/${t.id}`} className="tb-practice link-underline">
-                Provo pyetjet e kësaj teme
-              </Link>
-            </motion.section>
+              </section>
+            </li>
           )
         })}
-      </motion.div>
-
-      <Link to="/fjalori" className="extra-card">
-        <Book size={22} strokeWidth={1.6} />
-        <div className="extra-body">
-          <span className="extra-tag">Referencë</span>
-          <h3>Fjalori</h3>
-          <p>Kuptimi i thjeshtë i termave që dalin në provim.</p>
-        </div>
-        <ChevronRight size={18} className="ll-arrow" />
-      </Link>
-
-      <Link to="/kroskoti" className="extra-card">
-        <Gauge size={22} strokeWidth={1.6} />
-        <div className="extra-body">
-          <span className="extra-tag">Ekstra · jashtë provimit</span>
-          <h3>Simbolet e kroskotit</h3>
-          <p>Dritat paralajmëruese në panelin e mjetit. Vetëm për njohuri, jo në provim.</p>
-        </div>
-        <ChevronRight size={18} className="ll-arrow" />
-      </Link>
+      </ol>
     </div>
   )
 }

@@ -5,37 +5,13 @@ import { PageLoader } from './PageLoader'
 import { Onboarding } from './Onboarding'
 import { AchievementToast } from './AchievementToast'
 import { useProgress } from '../lib/store'
-import {
-  House,
-  GraduationCap,
-  Signpost,
-  Lightbulb,
-  ClipboardList,
-  LineChart,
-  Search as SearchIcon,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { Search as SearchIcon, Settings2 } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
-
-interface NavItem {
-  to: string
-  label: string
-  icon: LucideIcon
-  end?: boolean
-}
-
-const NAV: NavItem[] = [
-  { to: '/', label: 'Kryefaqja', icon: House, end: true },
-  { to: '/meso', label: 'Mëso', icon: GraduationCap },
-  { to: '/sinjalet', label: 'Sinjalet', icon: Signpost },
-  { to: '/truket', label: 'Truket', icon: Lightbulb },
-  { to: '/teste', label: 'Teste', icon: ClipboardList },
-  { to: '/progresi', label: 'Progresi', icon: LineChart },
-]
+import { Navigation } from './Navigation'
 
 function Brand() {
   return (
-    <NavLink to="/" className="brand" aria-label="Teoria, ballina">
+    <NavLink to="/" className="brand" aria-label="Teoria, Kryefaqja">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
         <path
           d="M16 3.5 L27.5 27 H4.5 Z"
@@ -71,31 +47,26 @@ export function Layout() {
   return (
     <MotionConfig reducedMotion={motionOn ? 'user' : 'always'}>
       <div className="app-shell">
+      <a href="#permbajtja" className="skip-link">Kalo te përmbajtja</a>
       <header className="topbar">
         <div className="wrap topbar-inner">
           <Brand />
-          <nav className="desk-nav" aria-label="Menuja kryesore">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                end={n.end}
-                className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}
-              >
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
+          <Navigation />
           <div className="topbar-actions">
             <NavLink to="/kerko" className="icon-btn" aria-label="Kërko">
               <SearchIcon size={18} strokeWidth={1.9} />
             </NavLink>
             <ThemeToggle />
+            <NavLink to="/cilesimet" className="icon-btn" aria-label="Cilësimet">
+              <Settings2 size={19} strokeWidth={1.8} />
+            </NavLink>
           </div>
         </div>
       </header>
 
       <motion.main
+        id="permbajtja"
+        tabIndex={-1}
         key={pathname}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -107,22 +78,7 @@ export function Layout() {
         </Suspense>
       </motion.main>
 
-      <nav className="tabbar" aria-label="Menuja kryesore">
-        {NAV.map((n) => {
-          const Icon = n.icon
-          return (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              end={n.end}
-              className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}
-            >
-              <Icon size={21} strokeWidth={1.75} />
-              <span>{n.label}</span>
-            </NavLink>
-          )
-        })}
-      </nav>
+      <Navigation mobile />
 
       <Onboarding />
       <AchievementToast />

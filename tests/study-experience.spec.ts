@@ -8,7 +8,7 @@ for (const width of [320, 375, 768, 1280]) {
   test(`study home and recall work at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 })
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: 'Rruga drejt sigurisë në timon.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Pak praktikë, çdo ditë.' })).toBeVisible()
     await expect(page.locator('.study-path li')).toHaveCount(3)
     await page.getByRole('button', { name: 'Zbulo shpjegimin' }).click()
     await expect(page.locator('.recall-copy')).toContainText('Provimi teorik')
