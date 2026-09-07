@@ -229,10 +229,10 @@ function assemble(primary: Question[], backfill: Question[], n: number, maxFig =
 }
 
 /**
- * Build an `n`-question test the way the real DPSHTRR exam is composed: it
- * covers EVERY theme (not a flat uniform draw). Each theme gets at least one
+ * Build an approximate, balanced learning set across our inferred topic tags.
+ * This is NOT the official 25-group allocation. Each theme gets at least one
  * question; the rest are spread in proportion to how large that theme is in the
- * official bank, so signs and priority dominate while vehicle, first aid,
+ * imported bank, so signs and priority dominate while vehicle, first aid,
  * environment and documents always appear too. No figure repeats more than twice.
  */
 export function buildStratified(n: number, seed = Math.floor(Math.random() * 1e9)): Question[] {
@@ -254,7 +254,7 @@ export function buildStratified(n: number, seed = Math.floor(Math.random() * 1e9
   return shuffle(picked, seed + 7)
 }
 
-/** The 40-question exam simulation, composed like the real DPSHTRR test. */
+/** 40-question practice simulation. Official allocation requires the missing bank ranges. */
 export function buildExam(seed = Math.floor(Math.random() * 1e9)): Question[] {
   return buildStratified(40, seed)
 }

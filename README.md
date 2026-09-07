@@ -27,6 +27,16 @@ Ndërtimi për prodhim: `npm run build`, pastaj `npm run preview`.
 
 ## Të dhënat dhe saktësia
 
+**Korrigjim, 7 shtator 2026:** banka lokale me 2 699 pyetje nuk është e plotë kundrejt
+simulatorit zyrtar. Struktura e publikuar ka 25 grupe dhe shkon deri te pyetja 3 665;
+simulimet zyrtare përfshijnë edhe pyetje për kroskotin. Ky aplikacion ende nuk është
+kopjim 1:1 i provimit. Shih `research/exam-ratio-verified-2026-09-07.md` për provat,
+ndarjen e pyetjeve dhe punën që mbetet.
+
+Raundet mësimore kanë 10 pyetje, shpjegime dhe riprovim të gabimeve. Simulimi lokal
+ruan formatin 40 pyetje / 40 minuta / deri në 4 gabime, por përzgjedhja mbetet e përafërt.
+Përgatitu edhe te [simulatori zyrtar DPSHTRR](https://lejedrejtimi.dpshtrr.al/test-category/2).
+
 Përmbajtja bazohet në Kodin Rrugor (Ligji nr. 8378, i ndryshuar) dhe materialet e DPSHTRR.
 Banka e pyetjeve (`src/data/questions.json`) është nxjerrë nga pyetësori zyrtar i DPSHTRR
 (përditësuar Janar 2026). Disa fakte të pasigurta janë shënuar në aplikacion me shënime

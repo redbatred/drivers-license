@@ -6,6 +6,8 @@ import { Reveal, stagger, item } from '../components/Reveal'
 import { TOPICS } from '../data/topics'
 import { countByTopic } from '../lib/questions'
 import { useProgress, dueForReview } from '../lib/store'
+import './LearningRound.css'
+import { ExamStructure } from '../components/ExamStructure'
 
 export function Tests() {
   const counts = countByTopic()
@@ -23,11 +25,15 @@ export function Tests() {
           <p className="eyebrow">Teste</p>
           <h1>Provoje veten</h1>
           <p className="lede">
-            Simulo provimin real ose ushtro pyetje sipas temës. Të gjitha nga banka zyrtare e
-            pyetjeve.
+            Mëso me shpjegime, pastaj provo veten me kohë. Zgjidh mënyrën që të duhet sot.
           </p>
         </header>
       </Reveal>
+
+      <section className="round-entry">
+        <div><h2>10 pyetje. Një hap përpara.</h2><p>Një raund i shkurtër pa kronometër. Kupto arsyen pas çdo përgjigjeje dhe riprovo gabimet në fund.</p></div>
+        <Link to="/teste/kuiz" className="btn btn-primary">Fillo raundin <ArrowRight size={17} /></Link>
+      </section>
 
       <Reveal delay={0.05}>
         <Link to="/provim" className="exam-hero">
@@ -35,7 +41,7 @@ export function Tests() {
             <Timer size={26} strokeWidth={1.6} />
             <div>
               <h2>Simulim provimi</h2>
-              <p>40 pyetje · 40 minuta · deri 4 gabime. Njësoj si provimi zyrtar.</p>
+              <p>40 pyetje · 40 minuta · deri 4 gabime. Shpjegimet shfaqen në fund.</p>
             </div>
           </div>
           <span className="exam-hero-go">
@@ -43,6 +49,8 @@ export function Tests() {
           </span>
         </Link>
       </Reveal>
+      <p className="exam-fidelity">Formati kohor dhe kufiri i gabimeve përputhen me DPSHTRR. Banka këtu ka ende mungesa krahasuar me simulatorin zyrtar; ky nuk është një kopjim 1:1. Përgatitu edhe te <a href="https://lejedrejtimi.dpshtrr.al/test-category/2" target="_blank" rel="noreferrer">testet zyrtare të DPSHTRR</a>.</p>
+      <ExamStructure />
 
       <Reveal delay={0.08}>
         <Link
@@ -75,8 +83,8 @@ export function Tests() {
         <Link to="/teste/kuiz" className="quick-card">
           <Shuffle size={20} strokeWidth={1.7} />
           <div>
-            <h3>Pyetje të rastit</h3>
-            <p>20 pyetje nga të gjitha temat, me përgjigje të menjëhershme.</p>
+            <h3>Raund mësimor</h3>
+            <p>10 pyetje me shpjegime dhe riprovim të gabimeve në fund.</p>
           </div>
         </Link>
         <Link

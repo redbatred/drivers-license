@@ -44,8 +44,9 @@ export function Dashboard() {
         <div className="dash-notice">
           <Info size={18} strokeWidth={1.8} />
           <p>
-            <b>Këto nuk përfshihen në provimin aktual zyrtar.</b> Nuk dalin në asnjë test apo
-            simulim provimi këtu. Janë vetëm për njohuri, pasi bënin pjesë në formatin e vjetër.
+            <b>Material plotësues në këtë faqe.</b> Nuk dalin në testet tona aktuale.
+            Simulatori zyrtar i DPSHTRR përmban edhe pyetje për simbolet e kroskotit,
+            ndaj mësoji dhe ushtrohu edhe te burimi zyrtar.
           </p>
         </div>
       </Reveal>

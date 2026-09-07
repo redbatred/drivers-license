@@ -7,6 +7,8 @@ import { CountUp } from '../components/CountUp'
 import { buildExam, type Question } from '../lib/questions'
 import { useProgress, type ExamResult } from '../lib/store'
 import { TOPICS, TOPIC_BY_ID } from '../data/topics'
+import * as Dialog from '@radix-ui/react-dialog'
+import './LearningRound.css'
 
 const DURATION = 40 * 60 // seconds
 const MAX_WRONG = 4
@@ -40,9 +42,20 @@ export function Exam() {
   const [endTime, setEndTime] = useState(() => Date.now() + DURATION * 1000)
   const [remaining, setRemaining] = useState(DURATION)
   const [submitted, setSubmitted] = useState(false)
+  const [confirmSubmit, setConfirmSubmit] = useState(false)
   const [showAll, setShowAll] = useState(false)
   const [themeFilter, setThemeFilter] = useState<string>('all')
   const recorded = useRef(false)
+  const submitInvoker = useRef<HTMLButtonElement | null>(null)
+
+  const requestSubmission = (button: HTMLButtonElement) => {
+    submitInvoker.current = button
+    setConfirmSubmit(true)
+  }
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [i, submitted, seed])
 
   // Countdown
   useEffect(() => {
@@ -87,6 +100,8 @@ export function Exam() {
     setRemaining(DURATION)
     setShowAll(false)
     setSubmitted(false)
+    setConfirmSubmit(false)
+    setThemeFilter('all')
   }
 
   const q = questions[i]
@@ -226,7 +241,7 @@ export function Exam() {
           ))}
         </div>
         {review.length === 0 ? (
-          <p className="empty">Nuk ke asnjë gabim. Shkëlqyeshëm.</p>
+          <p className="empty">{finalWrong === 0 ? 'Nuk ke asnjë gabim. Shkëlqyeshëm.' : 'Nuk ka pyetje që përputhen me këtë filtër.'}</p>
         ) : (
           <div className="review-list">
             {review.map((rq) => (
@@ -283,7 +298,7 @@ export function Exam() {
             Tjetra <ArrowRight size={16} />
           </button>
         ) : (
-          <button className="btn btn-primary" onClick={() => setSubmitted(true)}>
+          <button className="btn btn-primary" onClick={(e) => requestSubmission(e.currentTarget)}>
             Dorëzo provimin
           </button>
         )}
@@ -307,13 +322,30 @@ export function Exam() {
       </div>
 
       <div className="exam-submit-row">
-        <button className="btn btn-primary" onClick={() => setSubmitted(true)}>
+        <button className="btn btn-primary" onClick={(e) => requestSubmission(e.currentTarget)}>
           Dorëzo provimin ({answeredCount}/{questions.length})
         </button>
         <Link to="/" className="exam-quit">
           <Home size={15} /> Kryefaqja
         </Link>
       </div>
+      <p className="exam-fidelity">Simulim mësimor me 40 pyetje. Banka dhe përzgjedhja këtu nuk mbulojnë ende plotësisht simulatorin zyrtar. <a href="https://lejedrejtimi.dpshtrr.al/test-category/2" target="_blank" rel="noreferrer">Ushtrohu edhe te DPSHTRR</a>.</p>
+      <Dialog.Root open={confirmSubmit} onOpenChange={setConfirmSubmit}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="figure-overlay" />
+          <Dialog.Content className="figure-dialog" onCloseAutoFocus={(e) => {
+            e.preventDefault()
+            if (submitInvoker.current?.isConnected) submitInvoker.current.focus()
+          }}>
+            <Dialog.Title>Ta dorëzosh provimin?</Dialog.Title>
+            <Dialog.Description>{answeredCount === questions.length ? 'I ke plotësuar të gjitha pyetjet. Pas dorëzimit do të shohësh rezultatin dhe shpjegimet.' : `Ke ${questions.length - answeredCount} pyetje pa përgjigje. Në këtë simulim ato llogariten si gabime. Mund të kthehesh për t’i plotësuar.`}</Dialog.Description>
+            <div className="exam-confirm-actions">
+              <Dialog.Close asChild><button className="btn btn-ghost">Kthehu te pyetjet</button></Dialog.Close>
+              <button className="btn btn-primary" onClick={() => { setConfirmSubmit(false); setSubmitted(true) }}>Po, dorëzoje</button>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   )
 }

@@ -1,5 +1,7 @@
 # Completeness Audit — DPSHTRR Theory Question Bank (Category A1/A2/B1/B)
 
+> CORRECTION, 2026-09-07: Complete only against the PDF's truncated statement section, not the official simulator. Its structure table reaches 3665, and live tests contain questions beyond 2699, including dashboard symbols. See `exam-ratio-verified-2026-09-07.md`. Do not use this historical audit as a completeness guarantee.
+
 **Date:** 2026-08-28
 **Our bank:** `src/data/questions.json`
 **Official source:** DPSHTRR PDF "Pyetësor për kontrollin e njohurive teorike të kandidatëve për lejedrejtimi të kategorive A1, A2, B1, B"

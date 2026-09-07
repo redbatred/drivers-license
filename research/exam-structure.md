@@ -1,5 +1,7 @@
 # Albanian Category-B Theory Exam — Structure & Dashboard-Symbol Question Audit
 
+> CORRECTION, 2026-09-07: The exact 25-group allocation IS in PDF pages 102-103, and the official simulator DOES contain dashboard symbols and question IDs beyond our imported 2699. See `exam-ratio-verified-2026-09-07.md`. The contrary conclusions below are superseded historical research.
+
 **Compiled:** 2026-09-03 · Focus: **Kategoria B**, official authority **DPSHTRR**
 (Drejtoria e Përgjithshme e Shërbimeve të Transportit Rrugor).
 Current official question bank verified = **Pyetësor, "Perditësuar në muajin Janar 2026", 2699 questions**
