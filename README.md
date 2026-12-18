@@ -1,6 +1,6 @@
 ![Four screens from Teoria: the home screen with today's practice round, the lesson list, the road-sign gallery and a timed exam question](docs/media/app-screens.jpg)
 
-# drivers-license
+# Teoria
 
 Teoria is a study app for the Albanian driving theory exam, category B. It covers the ten official exam themes with short lessons, a gallery of 112 road signs, memory tricks and a glossary, and it practises with a bank of 2,699 true/false questions, each with a one-sentence explanation. Learners can take short rounds, drill their mistakes, review questions on a spaced-repetition schedule or sit a timed 40-question exam simulation. Everything runs in the browser and progress stays on the device. The interface is in Albanian.
 
@@ -68,7 +68,7 @@ npm run test:e2e   # Playwright tests (install a browser first: npx playwright i
 
 ## Data and sources
 
-The question texts and exam figures come from the official DPSHTRR questionnaire (the Albanian road transport authority, updated January 2026) and belong to DPSHTRR. They are included so the app works for study; the licence below covers the code, not that material. The official questionnaire PDF and the road-safety booklet are not included: the questionnaire is available from DPSHTRR at `https://www.dpshtrr.al/sites/default/files/downloads/dokumente/Pyetësor për kontrollin e njohurive teorike të kandidatëve për lejedrejtimi të kategorive A1, A2, B1, B.pdf` and the booklet at `https://lejedrejtimi.dpshtrr.al/assets/images/liberth.pdf`.
+The question texts and exam figures come from the official DPSHTRR questionnaire (the Albanian road transport authority, updated January 2026) and belong to DPSHTRR. They are included so the app works for study; the licence below covers the code, not that material. The official questionnaire PDF and the road-safety booklet are not included: the current questionnaires are listed on [DPSHTRR's questionnaires page](https://www.dpshtrr.al/leje-drejtimi/materiale-mesimore-leje-drejtimi/pyetesore-ne-perdorim) and the booklet is at https://lejedrejtimi.dpshtrr.al/assets/images/liberth.pdf.
 
 The 40-question simulation is an approximation of the official exam, not a copy: the local bank does not cover every official question group, and the notes in `research/` record what is missing. Road-sign images come from Wikimedia Commons, with attribution for the CC BY-SA files in `public/signs/credits.json`.
 
