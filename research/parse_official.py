@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import pymupdf, re, json, sys
 
+# official.pdf is the DPSHTRR theory questionnaire; download it from DPSHTRR and place it beside this script.
 d = pymupdf.open('official.pdf')
 parts = []
 for i in range(d.page_count):
