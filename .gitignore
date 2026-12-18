@@ -13,7 +13,6 @@ dist-ssr/
 *.log
 npm-debug.log*
 
-# Remember plugin local history (not part of the app)
-.remember/
+# Test output
 test-results/
 playwright-report/
